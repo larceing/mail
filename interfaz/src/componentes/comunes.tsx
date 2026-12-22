@@ -6,7 +6,9 @@ import ErrorOutline from "@mui/icons-material/ErrorOutline";
 import { useBlocker } from "react-router-dom";
 import { useT, type Clave } from "../i18n";
 
-export const Logo = ({ tam = 30 }: { tam?: number }) => <Box component="img" src="img/hermes.svg" alt="" sx={{ width: tam, height: tam, flex: "none" }} />;
+export const Logo = ({ tam = 30 }: { tam?: number }) => (
+  <Box component="img" src="img/hermes.svg" alt="" sx={(x) => ({ width: tam, height: tam, flex: "none", objectFit: "contain", ...(x.palette.mode === "dark" ? { bgcolor: "#fff", borderRadius: 1, p: "3px" } : {}) })} />
+);
 
 export function Cargando() {
   const { t } = useT();
