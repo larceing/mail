@@ -1,0 +1,2481 @@
+[
+ {
+  "quien": "nadie",
+  "pide": "GET /version",
+  "estado": 200,
+  "tipo": "application/json; charset=utf-8",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "version": "sha-prueba"
+  }
+ },
+ {
+  "quien": "nadie",
+  "pide": "GET /version/",
+  "estado": 200,
+  "tipo": "application/json; charset=utf-8",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "version": "sha-prueba"
+  }
+ },
+ {
+  "quien": "nadie",
+  "pide": "GET /marca/monograma.png",
+  "estado": 200,
+  "tipo": "image/png",
+  "destino": "",
+  "cache": "public, max-age=604800",
+  "cookies": [],
+  "datos": "bytes:22700"
+ },
+ {
+  "quien": "nadie",
+  "pide": "GET /no-existe",
+  "estado": 404,
+  "tipo": "application/json; charset=utf-8",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "error": "No encontrado."
+  }
+ },
+ {
+  "quien": "nadie",
+  "pide": "GET /api/no-existe",
+  "estado": 404,
+  "tipo": "application/json; charset=utf-8",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "error": "No encontrado."
+  }
+ },
+ {
+  "quien": "nadie",
+  "pide": "GET /login",
+  "estado": 302,
+  "tipo": "text/plain; charset=utf-8",
+  "destino": "/",
+  "cookies": [],
+  "datos": "Found. Redirecting to /"
+ },
+ {
+  "quien": "pantalla",
+  "pide": "GET /api/admin/yo",
+  "estado": 200,
+  "tipo": "application/json; charset=utf-8",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "usuario": "local",
+   "resendActivo": true,
+   "remitente": "Casa Demo <avisos@example.test>",
+   "dominio": "example.test",
+   "base": "<hermes>"
+  }
+ },
+ {
+  "quien": "pantalla bajo /mail",
+  "pide": "GET /api/admin/yo",
+  "estado": 200,
+  "tipo": "application/json; charset=utf-8",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "usuario": "local",
+   "resendActivo": true,
+   "remitente": "Casa Demo <avisos@example.test>",
+   "dominio": "example.test",
+   "base": "https://<hermes sin http>/mail"
+  }
+ },
+ {
+  "quien": "pantalla",
+  "pide": "GET /api/admin/envios",
+  "estado": 200,
+  "tipo": "application/json; charset=utf-8",
+  "destino": "",
+  "cookies": [],
+  "datos": []
+ },
+ {
+  "quien": "pantalla",
+  "pide": "GET /api/admin/llaves",
+  "estado": 200,
+  "tipo": "application/json; charset=utf-8",
+  "destino": "",
+  "cookies": [],
+  "datos": []
+ },
+ {
+  "quien": "pantalla",
+  "pide": "GET /api/admin/recursos",
+  "estado": 200,
+  "tipo": "application/json; charset=utf-8",
+  "destino": "",
+  "cookies": [],
+  "datos": []
+ },
+ {
+  "quien": "pantalla",
+  "pide": "POST /api/admin/llaves",
+  "con": "{}",
+  "estado": 400,
+  "tipo": "application/json; charset=utf-8",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "error": "Nombre de app: minúsculas, números, punto o guion (como su ruta: soporte, tareas…)."
+  }
+ },
+ {
+  "quien": "pantalla",
+  "pide": "POST /api/admin/llaves",
+  "con": "{\"app\":\"Soporte!\"}",
+  "estado": 400,
+  "tipo": "application/json; charset=utf-8",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "error": "Nombre de app: minúsculas, números, punto o guion (como su ruta: soporte, tareas…)."
+  }
+ },
+ {
+  "quien": "pantalla",
+  "pide": "POST /api/admin/llaves",
+  "con": "{\"app\":\"-x\"}",
+  "estado": 400,
+  "tipo": "application/json; charset=utf-8",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "error": "Nombre de app: minúsculas, números, punto o guion (como su ruta: soporte, tareas…)."
+  }
+ },
+ {
+  "quien": "pantalla",
+  "pide": "POST /api/admin/llaves",
+  "con": "{\"app\":\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\"}",
+  "estado": 400,
+  "tipo": "application/json; charset=utf-8",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "error": "Nombre de app: minúsculas, números, punto o guion (como su ruta: soporte, tareas…)."
+  }
+ },
+ {
+  "quien": "pantalla",
+  "pide": "POST /api/admin/llaves",
+  "con": "{\"app\":\"soporte\",\"remitente\":\"Otro <x@otro.test>\"}",
+  "estado": 400,
+  "tipo": "application/json; charset=utf-8",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "error": "Remitente: «Nombre <algo@example.test>», del dominio verificado."
+  }
+ },
+ {
+  "quien": "pantalla",
+  "pide": "POST /api/admin/llaves",
+  "con": "{\"app\":\"soporte\",\"remitente\":\"x@example.test\\r\\nBcc: y\"}",
+  "estado": 400,
+  "tipo": "application/json; charset=utf-8",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "error": "Remitente: «Nombre <algo@example.test>», del dominio verificado."
+  }
+ },
+ {
+  "quien": "pantalla",
+  "pide": "POST /api/admin/llaves",
+  "con": "{\"app\":\"soporte\",\"remitente\":\"Casa Demo · Soporte <soporte@example.test>\"}",
+  "estado": 200,
+  "tipo": "application/json; charset=utf-8",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "llave": "<llave>"
+  }
+ },
+ {
+  "quien": "pantalla",
+  "pide": "POST /api/admin/llaves",
+  "con": "{\"app\":\"sindri\"}",
+  "estado": 200,
+  "tipo": "application/json; charset=utf-8",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "llave": "<llave>"
+  }
+ },
+ {
+  "quien": "pantalla",
+  "pide": "POST /api/admin/llaves",
+  "con": "{\"app\":\"captacion\",\"remitente\":\"henry@example.test\"}",
+  "estado": 200,
+  "tipo": "application/json; charset=utf-8",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "llave": "<llave>"
+  }
+ },
+ {
+  "quien": "pantalla",
+  "pide": "GET /api/admin/llaves",
+  "estado": 200,
+  "tipo": "application/json; charset=utf-8",
+  "destino": "",
+  "cookies": [],
+  "datos": [
+   {
+    "id": 3,
+    "app": "captacion",
+    "remitente": "henry@example.test",
+    "creada": "<ahora>",
+    "usada": null,
+    "revocada": null
+   },
+   {
+    "id": 2,
+    "app": "sindri",
+    "remitente": "",
+    "creada": "<ahora>",
+    "usada": null,
+    "revocada": null
+   },
+   {
+    "id": 1,
+    "app": "soporte",
+    "remitente": "Casa Demo · Soporte <soporte@example.test>",
+    "creada": "<ahora>",
+    "usada": null,
+    "revocada": null
+   }
+  ]
+ },
+ {
+  "quien": "nadie",
+  "pide": "POST /api/enviar",
+  "con": "{\"para\":\"ana@example.test\",\"asunto\":\"x\",\"mensaje\":\"y\"}",
+  "estado": 401,
+  "tipo": "application/json; charset=utf-8",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "error": "Falta la llave (Authorization: Bearer ml_…)."
+  }
+ },
+ {
+  "quien": "nadie",
+  "pide": "POST /api/vista",
+  "con": "{\"para\":\"ana@example.test\",\"asunto\":\"x\",\"mensaje\":\"y\"}",
+  "estado": 401,
+  "tipo": "application/json; charset=utf-8",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "error": "Falta la llave (Authorization: Bearer ml_…)."
+  }
+ },
+ {
+  "quien": "nadie",
+  "pide": "POST /api/enviar",
+  "con": "{\"para\":\"ana@example.test\",\"asunto\":\"x\",\"mensaje\":\"y\"}",
+  "estado": 401,
+  "tipo": "application/json; charset=utf-8",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "error": "Llave no válida o revocada."
+  }
+ },
+ {
+  "quien": "nadie",
+  "pide": "POST /api/enviar",
+  "con": "{\"para\":\"ana@example.test\",\"asunto\":\"x\",\"mensaje\":\"y\"}",
+  "estado": 401,
+  "tipo": "application/json; charset=utf-8",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "error": "Falta la llave (Authorization: Bearer ml_…)."
+  }
+ },
+ {
+  "quien": "nadie",
+  "pide": "POST /api/enviar",
+  "con": "\"a=1\"",
+  "estado": 415,
+  "tipo": "application/json; charset=utf-8",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "error": "Solo JSON."
+  }
+ },
+ {
+  "quien": "nadie",
+  "pide": "POST /api/enviar",
+  "con": "\"{mal\"",
+  "estado": 400,
+  "tipo": "application/json; charset=utf-8",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "error": "El JSON no se entiende."
+  }
+ },
+ {
+  "quien": "nadie",
+  "pide": "GET /api/enviar",
+  "estado": 404,
+  "tipo": "application/json; charset=utf-8",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "error": "No encontrado."
+  }
+ },
+ {
+  "quien": "soporte",
+  "pide": "POST /api/vista",
+  "con": "{\"asunto\":\"Todo\\r\\nBcc: x\",\"bloques\":[{\"tipo\":\"titulo\",\"texto\":\"Hola <b> & \\\"tú\\\"\"},{\"tipo\":\"texto\",… (983)",
+  "estado": 200,
+  "tipo": "application/json; charset=utf-8",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "asunto": "Todo Bcc: x",
+   "html": "<!DOCTYPE html><html lang=\"es\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>Todo Bcc: x</title></head><body style=\"margin:0;padding:0;background:#F4F5F7;font-family:Arial,Helvetica,sans-serif;color:#1E2329;\"><table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" style=\"background:#F4F5F7;\"><tr><td align=\"center\" style=\"padding:24px 12px;\"><table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" style=\"max-width:600px;background:#FFFFFF;border-radius:10px;border:1px solid #E3E6EA;\"><tr><td style=\"padding:28px 32px 8px 32px;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.6;color:#1E2329;\"><h1 style=\"margin:0 0 16px;font-size:22px;line-height:1.3;\">Hola &lt;b&gt; &amp; &quot;tú&quot;</h1><p style=\"margin:0 0 14px;font-size:15px;line-height:1.55;\">Uno <strong>dos</strong> <a href=\"https://example.test/a?b=1&amp;c=2\" style=\"color:#1F4FD8;\">https://example.test/a?b=1&amp;c=2</a>.<br>Otra línea</p><ul style=\"margin:0 0 14px;padding-left:22px;font-size:15px;line-height:1.55;\"><li>a</li><li><strong>b</strong></li></ul><ul style=\"margin:0 0 14px;padding-left:22px;font-size:15px;line-height:1.55;\"><li>c</li></ul><table role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\" style=\"margin:20px 0;\"><tr><td style=\"border-radius:10px;background:#1F4FD8;\"><a href=\"https://example.test/x?a=1&amp;b=2\" style=\"display:inline-block;color:#FFFFFF;text-decoration:none;font-weight:bold;font-size:15px;padding:13px 22px;border-radius:10px;\">Ver</a></td></tr></table><div style=\"margin:0 0 18px;\"><a href=\"https://example.test/v\"><img src=\"https://example.test/d.gif\" alt=\"Ver el vídeo completo\" width=\"512\" style=\"display:block;width:100%;max-width:512px;height:auto;border:0;border-radius:10px;\"></a><div style=\"padding-top:8px;font-size:14px;\"><a href=\"https://example.test/v\" style=\"color:#1F4FD8;font-weight:bold;text-decoration:none;\">&#9654; Ver el vídeo completo</a></div></div><div style=\"margin:0 0 18px;\"><a href=\"https://example.test/v\"><img src=\"https://example.test/d.gif\" alt=\"Mira\" width=\"512\" style=\"display:block;width:100%;max-width:512px;height:auto;border:0;border-radius:10px;\"></a><div style=\"padding-top:8px;font-size:14px;\"><a href=\"https://example.test/v\" style=\"color:#1F4FD8;font-weight:bold;text-decoration:none;\">&#9654; Mira</a></div></div><table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" style=\"margin:0 0 12px;\"><tr><td valign=\"top\" width=\"50%\" style=\"padding:6px;\"><div style=\"background:#F6F8FA;border:1px solid #E3E6EA;border-radius:12px;padding:16px;\"><div style=\"font-size:26px;line-height:1;margin:0 0 10px;\">⚡</div><div style=\"font-weight:bold;font-size:15px;margin:0 0 6px;\">Rápido</div><div style=\"font-size:14px;line-height:1.5;color:#4B5563;\">En <strong>minutos</strong></div></div></td><td valign=\"top\" width=\"50%\" style=\"padding:6px;\"><div style=\"background:#F6F8FA;border:1px solid #E3E6EA;border-radius:12px;padding:16px;\"><div style=\"font-weight:bold;font-size:15px;margin:0 0 6px;\">Seguro</div><div style=\"font-size:14px;line-height:1.5;color:#4B5563;\"></div></div></td></tr><tr><td valign=\"top\" width=\"50%\" style=\"padding:6px;\"><div style=\"background:#F6F8FA;border:1px solid #E3E6EA;border-radius:12px;padding:16px;\"><img src=\"https://example.test/i.png\" width=\"32\" height=\"32\" alt=\"\" style=\"display:block;border:0;margin:0 0 10px;\"><div style=\"font-weight:bold;font-size:15px;margin:0 0 6px;\">Tres</div><div style=\"font-size:14px;line-height:1.5;color:#4B5563;\">x</div></div></td><td width=\"50%\"></td></tr></table><div style=\"margin:0 0 16px;\"><a href=\"https://example.test\"><img src=\"https://example.test/i.png\" alt=\"Foto\" width=\"512\" style=\"display:block;width:100%;max-width:512px;height:auto;border:0;border-radius:10px;\"></a></div><div style=\"margin:0 0 16px;\"><img src=\"http://example.test/i.png\" alt=\"\" width=\"512\" style=\"display:block;width:100%;max-width:512px;height:auto;border:0;border-radius:10px;\"></div><div style=\"font-size:13px;font-weight:bold;letter-spacing:1px;text-transform:uppercase;color:#1F4FD8;margin:6px 0 4px;\">Cobros</div><table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" style=\"font-size:15px;border-top:1px solid #E3E6EA;margin:0 0 18px;\"><tr><td style=\"padding:7px 0;border-bottom:1px solid #E3E6EA;color:#4B5563;\">Pendiente</td><td style=\"padding:7px 0 7px 12px;border-bottom:1px solid #E3E6EA;text-align:right;font-weight:bold;\">1.200,00 €</td></tr><tr><td style=\"padding:7px 0;border-bottom:1px solid #E3E6EA;color:#4B5563;\">Facturas &lt;x&gt;</td><td style=\"padding:7px 0 7px 12px;border-bottom:1px solid #E3E6EA;text-align:right;font-weight:bold;\">3</td></tr></table><table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" style=\"font-size:15px;border-top:1px solid #E3E6EA;margin:0 0 18px;\"><tr><td style=\"padding:7px 0;border-bottom:1px solid #E3E6EA;color:#4B5563;\">a</td><td style=\"padding:7px 0 7px 12px;border-bottom:1px solid #E3E6EA;text-align:right;font-weight:bold;\">b</td></tr></table><p style=\"margin:0 0 14px;font-size:12px;line-height:1.5;color:#4B5563;\">pequeño <strong>x</strong></p><div style=\"height:1px;background:#E3E6EA;margin:20px 0;font-size:1px;line-height:1px;\">&nbsp;</div></td></tr><tr><td style=\"padding:12px 32px 28px 32px;\"><table role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\" style=\"border-top:1px solid #E3E6EA;\"><tr><td valign=\"top\" style=\"padding:16px 14px 0 0;\"><div style=\"width:48px;height:48px;border-radius:10px;background:#0F1B2D;color:#FFFFFF;font-family:Arial,Helvetica,sans-serif;font-weight:bold;font-size:18px;line-height:48px;text-align:center;\">HA</div></td><td valign=\"top\" style=\"padding-top:16px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:1.55;color:#1E2329;\"><div style=\"font-size:15px;font-weight:bold;\">Henry Arce</div><div style=\"color:#1F4FD8;font-weight:bold;letter-spacing:.04em;font-size:11px;text-transform:uppercase;\">Arce Data Lab · Datos, automatización y web</div><div style=\"color:#4B5563;\">Avenida de Catral, 12, 03349 San Isidro (Alicante), España</div><div style=\"padding-top:4px;\"><a href=\"https://arcedatalab.com/\" style=\"color:#1E2329;text-decoration:none;\">arcedatalab.com</a> · <a href=\"mailto:henry@arcedatalab.com\" style=\"color:#1E2329;text-decoration:none;\">henry@arcedatalab.com</a></div></td></tr></table></td></tr></table><div style=\"font-family:Arial,Helvetica,sans-serif;font-size:11px;color:#9AA1AB;padding:14px 12px 0 12px;max-width:600px;\">Pie &lt;propio&gt;</div></td></tr></table></body></html>",
+   "texto": "HOLA <B> & \"TÚ\"\n\nUno dos https://example.test/a?b=1&c=2.\nOtra línea\r\n\r\n- a\n- b\n\n• c\n\nVer: https://example.test/x?a=1&b=2\n\nVer el vídeo completo: https://example.test/v\n\nMira: https://example.test/v\n\n- Rápido: En minutos\n- Seguro\n- Tres: x\n\n[Foto] https://example.test\n\nCOBROS\nPendiente: 1.200,00 €\nFacturas <x>: 3\n\na: b\n\npequeño x\n\n---\n\n--\nHenry Arce\nArce Data Lab · Datos, automatización y web\nAvenida de Catral, 12, 03349 San Isidro (Alicante), España\narcedatalab.com · henry@arcedatalab.com\n\nPie <propio>"
+  }
+ },
+ {
+  "quien": "soporte",
+  "pide": "POST /api/vista",
+  "con": "{\"para\":\"ana@example.test\",\"asunto\":\"x\",\"mensaje\":\"y\"}",
+  "estado": 200,
+  "tipo": "application/json; charset=utf-8",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "asunto": "x",
+   "html": "<!DOCTYPE html><html lang=\"es\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>x</title></head><body style=\"margin:0;padding:0;background:#F4F5F7;font-family:Arial,Helvetica,sans-serif;color:#1E2329;\"><table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" style=\"background:#F4F5F7;\"><tr><td align=\"center\" style=\"padding:24px 12px;\"><table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" style=\"max-width:600px;background:#FFFFFF;border-radius:10px;border:1px solid #E3E6EA;\"><tr><td style=\"padding:28px 32px 8px 32px;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.6;color:#1E2329;\"><p style=\"margin:0 0 14px;font-size:15px;line-height:1.55;\">y</p></td></tr><tr><td style=\"padding:12px 32px 28px 32px;\"><table role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\" style=\"border-top:1px solid #E3E6EA;\"><tr><td valign=\"top\" style=\"padding:16px 14px 0 0;\"><div style=\"width:48px;height:48px;border-radius:10px;background:#0F1B2D;color:#FFFFFF;font-family:Arial,Helvetica,sans-serif;font-weight:bold;font-size:18px;line-height:48px;text-align:center;\">HA</div></td><td valign=\"top\" style=\"padding-top:16px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:1.55;color:#1E2329;\"><div style=\"font-size:15px;font-weight:bold;\">Henry Arce</div><div style=\"color:#1F4FD8;font-weight:bold;letter-spacing:.04em;font-size:11px;text-transform:uppercase;\">Arce Data Lab · Datos, automatización y web</div><div style=\"color:#4B5563;\">Avenida de Catral, 12, 03349 San Isidro (Alicante), España</div><div style=\"padding-top:4px;\"><a href=\"https://arcedatalab.com/\" style=\"color:#1E2329;text-decoration:none;\">arcedatalab.com</a> · <a href=\"mailto:henry@arcedatalab.com\" style=\"color:#1E2329;text-decoration:none;\">henry@arcedatalab.com</a></div></td></tr></table></td></tr></table></td></tr></table></body></html>",
+   "texto": "y\n\n--\nHenry Arce\nArce Data Lab · Datos, automatización y web\nAvenida de Catral, 12, 03349 San Isidro (Alicante), España\narcedatalab.com · henry@arcedatalab.com"
+  }
+ },
+ {
+  "quien": "soporte",
+  "pide": "POST /api/vista",
+  "con": "{\"para\":\"ana@example.test\",\"asunto\":\"x\",\"mensaje\":\"y\",\"boton\":{\"url\":\"https://example.test\"}}",
+  "estado": 200,
+  "tipo": "application/json; charset=utf-8",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "asunto": "x",
+   "html": "<!DOCTYPE html><html lang=\"es\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>x</title></head><body style=\"margin:0;padding:0;background:#F4F5F7;font-family:Arial,Helvetica,sans-serif;color:#1E2329;\"><table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" style=\"background:#F4F5F7;\"><tr><td align=\"center\" style=\"padding:24px 12px;\"><table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" style=\"max-width:600px;background:#FFFFFF;border-radius:10px;border:1px solid #E3E6EA;\"><tr><td style=\"padding:28px 32px 8px 32px;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.6;color:#1E2329;\"><p style=\"margin:0 0 14px;font-size:15px;line-height:1.55;\">y</p><table role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\" style=\"margin:20px 0;\"><tr><td style=\"border-radius:10px;background:#1F4FD8;\"><a href=\"https://example.test\" style=\"display:inline-block;color:#FFFFFF;text-decoration:none;font-weight:bold;font-size:15px;padding:13px 22px;border-radius:10px;\">Abrir</a></td></tr></table></td></tr><tr><td style=\"padding:12px 32px 28px 32px;\"><table role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\" style=\"border-top:1px solid #E3E6EA;\"><tr><td valign=\"top\" style=\"padding:16px 14px 0 0;\"><div style=\"width:48px;height:48px;border-radius:10px;background:#0F1B2D;color:#FFFFFF;font-family:Arial,Helvetica,sans-serif;font-weight:bold;font-size:18px;line-height:48px;text-align:center;\">HA</div></td><td valign=\"top\" style=\"padding-top:16px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:1.55;color:#1E2329;\"><div style=\"font-size:15px;font-weight:bold;\">Henry Arce</div><div style=\"color:#1F4FD8;font-weight:bold;letter-spacing:.04em;font-size:11px;text-transform:uppercase;\">Arce Data Lab · Datos, automatización y web</div><div style=\"color:#4B5563;\">Avenida de Catral, 12, 03349 San Isidro (Alicante), España</div><div style=\"padding-top:4px;\"><a href=\"https://arcedatalab.com/\" style=\"color:#1E2329;text-decoration:none;\">arcedatalab.com</a> · <a href=\"mailto:henry@arcedatalab.com\" style=\"color:#1E2329;text-decoration:none;\">henry@arcedatalab.com</a></div></td></tr></table></td></tr></table></td></tr></table></body></html>",
+   "texto": "y\n\nAbrir: https://example.test\n\n--\nHenry Arce\nArce Data Lab · Datos, automatización y web\nAvenida de Catral, 12, 03349 San Isidro (Alicante), España\narcedatalab.com · henry@arcedatalab.com"
+  }
+ },
+ {
+  "quien": "soporte",
+  "pide": "POST /api/enviar",
+  "con": "{\"para\":[\"ana@example.test\",\"luz@example.test\"],\"asunto\":\"Todo\",\"responder_a\":\"henry@example.test\",\"… (1034)",
+  "estado": 200,
+  "tipo": "application/json; charset=utf-8",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "id": 1,
+   "enviado": true,
+   "adjuntos": 0
+  }
+ },
+ {
+  "quien": "soporte",
+  "pide": "POST /api/enviar",
+  "con": "{\"para\":\"ana@example.test; luz@example.test, eva@example.test\",\"asunto\":\"x\",\"mensaje\":\"y\",\"boton\":{\"texto\":\"Abrir\",\"url\":\"https://example.test\"}}",
+  "estado": 200,
+  "tipo": "application/json; charset=utf-8",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "id": 2,
+   "enviado": true,
+   "adjuntos": 0
+  }
+ },
+ {
+  "quien": "soporte",
+  "pide": "POST /api/enviar",
+  "con": "{\"para\":\"ana@example.test\",\"asunto\":\"x\",\"mensaje\":\"y\",\"adjuntos\":[{\"nombre\":\"F-2026-0001.pdf\",\"contenido\":\"JVBERi0xLjQgcHJ1ZWJh\"},{\"nombre\":\"Año nuevo.csv\",\"contenido\":\"JVBERi0x\\nLjQgcHJ1\\nZWJh\"}]}",
+  "estado": 200,
+  "tipo": "application/json; charset=utf-8",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "id": 3,
+   "enviado": true,
+   "adjuntos": 2
+  }
+ },
+ {
+  "quien": "soporte",
+  "pide": "POST /api/enviar",
+  "con": "{\"para\":\"\",\"asunto\":\"x\",\"mensaje\":\"y\"}",
+  "estado": 400,
+  "tipo": "application/json; charset=utf-8",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "error": "para: falta el destinatario."
+  }
+ },
+ {
+  "quien": "soporte",
+  "pide": "POST /api/enviar",
+  "con": "{\"para\":[],\"asunto\":\"x\",\"mensaje\":\"y\"}",
+  "estado": 400,
+  "tipo": "application/json; charset=utf-8",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "error": "para: falta el destinatario."
+  }
+ },
+ {
+  "quien": "soporte",
+  "pide": "POST /api/enviar",
+  "con": "{\"para\":\"mal\",\"asunto\":\"x\",\"mensaje\":\"y\"}",
+  "estado": 400,
+  "tipo": "application/json; charset=utf-8",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "error": "para: «mal» no es un correo válido."
+  }
+ },
+ {
+  "quien": "soporte",
+  "pide": "POST /api/enviar",
+  "con": "{\"para\":[\"ana@example.test\",\"x y@example.test\"],\"asunto\":\"x\",\"mensaje\":\"y\"}",
+  "estado": 400,
+  "tipo": "application/json; charset=utf-8",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "error": "para: «x y@example.test» no es un correo válido."
+  }
+ },
+ {
+  "quien": "soporte",
+  "pide": "POST /api/enviar",
+  "con": "{\"para\":[\"ana@example.test\",\"ana@example.test\",\"ana@example.test\",\"ana@example.test\",\"ana@example.te… (1006)",
+  "estado": 400,
+  "tipo": "application/json; charset=utf-8",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "error": "para: como mucho 50 direcciones."
+  }
+ },
+ {
+  "quien": "soporte",
+  "pide": "POST /api/enviar",
+  "con": "{\"para\":\"ana@example.test\",\"asunto\":\"x\",\"mensaje\":\"y\",\"responder_a\":\"mal\"}",
+  "estado": 400,
+  "tipo": "application/json; charset=utf-8",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "error": "responder_a: no es un correo válido."
+  }
+ },
+ {
+  "quien": "soporte",
+  "pide": "POST /api/enviar",
+  "con": "{\"para\":\"ana@example.test\",\"asunto\":\"x\",\"mensaje\":\"y\",\"html\":\"<p>x</p>\",\"texto\":\"x\"}",
+  "estado": 403,
+  "tipo": "application/json; charset=utf-8",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "error": "html: esta llave no puede mandar el correo ya hecho; usa bloques."
+  }
+ },
+ {
+  "quien": "sindri",
+  "pide": "POST /api/enviar",
+  "con": "{\"para\":\"ana@example.test\",\"asunto\":\"x\",\"mensaje\":\"y\",\"adjuntos\":{}}",
+  "estado": 400,
+  "tipo": "application/json; charset=utf-8",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "error": "adjuntos: tiene que ser una lista."
+  }
+ },
+ {
+  "quien": "sindri",
+  "pide": "POST /api/enviar",
+  "con": "{\"para\":\"ana@example.test\",\"asunto\":\"x\",\"mensaje\":\"y\",\"adjuntos\":[{\"nombre\":\"a.pdf\",\"contenido\":\"JVBERi0xLjQgcHJ1ZWJh\"},{\"nombre\":\"a.pdf\",\"contenido\":\"JVBERi0xLjQgcHJ1ZWJh\"},{\"nombre\":\"a.pdf\",\"contenido\":\"JVBERi0xLjQgcHJ1ZWJh\"},{\"nombre\":\"a.pdf\",\"contenido\":\"JVBERi0xLjQgcHJ1ZWJh\"},{\"nombre\":\"a.pdf\",\"contenido\":\"JVBERi0xLjQgcHJ1ZWJh\"},{\"nombre\":\"a.pdf\",\"contenido\":\"JVBERi0xLjQgcHJ1ZWJh\"}]}",
+  "estado": 400,
+  "tipo": "application/json; charset=utf-8",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "error": "adjuntos: como mucho 5."
+  }
+ },
+ {
+  "quien": "sindri",
+  "pide": "POST /api/enviar",
+  "con": "{\"para\":\"ana@example.test\",\"asunto\":\"x\",\"mensaje\":\"y\",\"adjuntos\":[{\"nombre\":\"factura\",\"contenido\":\"JVBERi0xLjQgcHJ1ZWJh\"}]}",
+  "estado": 400,
+  "tipo": "application/json; charset=utf-8",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "error": "adjuntos[0]: el nombre tiene que ser un fichero con extensión (factura.pdf), sin barras."
+  }
+ },
+ {
+  "quien": "sindri",
+  "pide": "POST /api/enviar",
+  "con": "{\"para\":\"ana@example.test\",\"asunto\":\"x\",\"mensaje\":\"y\",\"adjuntos\":[{\"nombre\":\"../f.pdf\",\"contenido\":\"JVBERi0xLjQgcHJ1ZWJh\"}]}",
+  "estado": 400,
+  "tipo": "application/json; charset=utf-8",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "error": "adjuntos[0]: el nombre tiene que ser un fichero con extensión (factura.pdf), sin barras."
+  }
+ },
+ {
+  "quien": "sindri",
+  "pide": "POST /api/enviar",
+  "con": "{\"para\":\"ana@example.test\",\"asunto\":\"x\",\"mensaje\":\"y\",\"adjuntos\":[null]}",
+  "estado": 400,
+  "tipo": "application/json; charset=utf-8",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "error": "adjuntos[0]: el nombre tiene que ser un fichero con extensión (factura.pdf), sin barras."
+  }
+ },
+ {
+  "quien": "sindri",
+  "pide": "POST /api/enviar",
+  "con": "{\"para\":\"ana@example.test\",\"asunto\":\"x\",\"mensaje\":\"y\",\"adjuntos\":[{\"nombre\":\"virus.exe\",\"contenido\":\"JVBERi0xLjQgcHJ1ZWJh\"}]}",
+  "estado": 400,
+  "tipo": "application/json; charset=utf-8",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "error": "adjuntos[0]: ese tipo de fichero no se envía."
+  }
+ },
+ {
+  "quien": "sindri",
+  "pide": "POST /api/enviar",
+  "con": "{\"para\":\"ana@example.test\",\"asunto\":\"x\",\"mensaje\":\"y\",\"adjuntos\":[{\"nombre\":\"f.pdf\",\"contenido\":\"no es base64!\"}]}",
+  "estado": 400,
+  "tipo": "application/json; charset=utf-8",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "error": "adjuntos[0]: el contenido tiene que ir en base64."
+  }
+ },
+ {
+  "quien": "sindri",
+  "pide": "POST /api/enviar",
+  "con": "{\"para\":\"ana@example.test\",\"asunto\":\"x\",\"mensaje\":\"y\",\"adjuntos\":[{\"nombre\":\"a.pdf\",\"contenido\":\"AAA… (14680237)",
+  "estado": 400,
+  "tipo": "application/json; charset=utf-8",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "error": "adjuntos: entre todos, como mucho 10 MB."
+  }
+ },
+ {
+  "quien": "sindri",
+  "pide": "POST /api/enviar",
+  "con": "{\"para\":\"ana@example.test\",\"asunto\":\"Con el remitente de siempre\",\"mensaje\":\"y\"}",
+  "estado": 200,
+  "tipo": "application/json; charset=utf-8",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "id": 4,
+   "enviado": true,
+   "adjuntos": 0
+  }
+ },
+ {
+  "quien": "captacion",
+  "pide": "POST /api/enviar",
+  "con": "{\"para\":\"fabrica@example.test\",\"asunto\":\"Hola\\nBcc: x\",\"html\":\"<p>Hola <b>tal</b></p>\",\"texto\":\" Hola tal \",\"responder_a\":\"henry@example.test\"}",
+  "estado": 200,
+  "tipo": "application/json; charset=utf-8",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "id": 5,
+   "enviado": true,
+   "adjuntos": 0
+  }
+ },
+ {
+  "quien": "captacion",
+  "pide": "POST /api/enviar",
+  "con": "{\"para\":\"ana@example.test\",\"asunto\":\"x\",\"mensaje\":\"y\",\"html\":\"<p>x</p>\"}",
+  "estado": 400,
+  "tipo": "application/json; charset=utf-8",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "error": "texto: con html hay que mandar también la versión en texto."
+  }
+ },
+ {
+  "quien": "captacion",
+  "pide": "POST /api/enviar",
+  "con": "{\"para\":\"ana@example.test\",\"asunto\":\"\",\"mensaje\":\"y\",\"html\":\"\",\"texto\":\"x\"}",
+  "estado": 400,
+  "tipo": "application/json; charset=utf-8",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "error": "asunto: falta o es demasiado largo."
+  }
+ },
+ {
+  "quien": "captacion",
+  "pide": "POST /api/enviar",
+  "con": "{\"para\":\"ana@example.test\",\"asunto\":\"x\",\"mensaje\":\"y\",\"html\":\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx… (204877)",
+  "estado": 400,
+  "tipo": "application/json; charset=utf-8",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "error": "html: demasiado grande."
+  }
+ },
+ {
+  "quien": "captacion",
+  "pide": "POST /api/enviar",
+  "con": "{\"para\":\"ana@example.test\",\"asunto\":\"x\",\"mensaje\":\"y\"}",
+  "estado": 200,
+  "tipo": "application/json; charset=utf-8",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "id": 6,
+   "enviado": true,
+   "adjuntos": 0
+  }
+ },
+ {
+  "quien": "soporte",
+  "pide": "POST /api/enviar",
+  "con": "{\"para\":\"ana@example.test\",\"asunto\":\"x\",\"mensaje\":\"y\"}",
+  "estado": 502,
+  "tipo": "application/json; charset=utf-8",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "error": "Resend lo ha rechazado (422).",
+   "id": 7
+  }
+ },
+ {
+  "quien": "soporte",
+  "pide": "POST /api/enviar",
+  "con": "{\"para\":\"ana@example.test\",\"asunto\":\"x\",\"mensaje\":\"y\"}",
+  "estado": 502,
+  "tipo": "application/json; charset=utf-8",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "error": "No se ha podido conectar con Resend.",
+   "id": 8
+  }
+ },
+ {
+  "quien": "pantalla",
+  "pide": "POST /api/admin/vista",
+  "con": "{}",
+  "estado": 400,
+  "tipo": "application/json; charset=utf-8",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "error": "asunto: está vacío."
+  }
+ },
+ {
+  "quien": "pantalla",
+  "pide": "POST /api/admin/vista",
+  "con": "{\"asunto\":\"x\"}",
+  "estado": 400,
+  "tipo": "application/json; charset=utf-8",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "error": "texto: está vacío."
+  }
+ },
+ {
+  "quien": "pantalla",
+  "pide": "POST /api/admin/vista",
+  "con": "{\"asunto\":\"  \",\"mensaje\":\"y\"}",
+  "estado": 400,
+  "tipo": "application/json; charset=utf-8",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "error": "asunto: está vacío."
+  }
+ },
+ {
+  "quien": "pantalla",
+  "pide": "POST /api/admin/vista",
+  "con": "{\"asunto\":\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"mensaje\":\"y\"}",
+  "estado": 400,
+  "tipo": "application/json; charset=utf-8",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "error": "asunto: es demasiado largo."
+  }
+ },
+ {
+  "quien": "pantalla",
+  "pide": "POST /api/admin/vista",
+  "con": "{\"asunto\":\"x\",\"mensaje\":\"\"}",
+  "estado": 400,
+  "tipo": "application/json; charset=utf-8",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "error": "texto: está vacío."
+  }
+ },
+ {
+  "quien": "pantalla",
+  "pide": "POST /api/admin/vista",
+  "con": "{\"asunto\":\"x\",\"mensaje\":\"yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy… (20028)",
+  "estado": 400,
+  "tipo": "application/json; charset=utf-8",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "error": "texto: es demasiado largo."
+  }
+ },
+ {
+  "quien": "pantalla",
+  "pide": "POST /api/admin/vista",
+  "con": "{\"asunto\":\"x\",\"mensaje\":\"y\",\"boton\":{\"url\":\"javascript:alert(1)\"}}",
+  "estado": 400,
+  "tipo": "application/json; charset=utf-8",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "error": "boton: url: tiene que ser una dirección https://… completa."
+  }
+ },
+ {
+  "quien": "pantalla",
+  "pide": "POST /api/admin/vista",
+  "con": "{\"asunto\":\"x\",\"bloques\":[]}",
+  "estado": 400,
+  "tipo": "application/json; charset=utf-8",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "error": "bloques: está vacío."
+  }
+ },
+ {
+  "quien": "pantalla",
+  "pide": "POST /api/admin/vista",
+  "con": "{\"asunto\":\"x\",\"bloques\":[{\"tipo\":\"separador\"},{\"tipo\":\"separador\"},{\"tipo\":\"separador\"},{\"tipo\":\"sep… (887)",
+  "estado": 400,
+  "tipo": "application/json; charset=utf-8",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "error": "bloques: como mucho 40."
+  }
+ },
+ {
+  "quien": "pantalla",
+  "pide": "POST /api/admin/vista",
+  "con": "{\"asunto\":\"x\",\"bloques\":[null]}",
+  "estado": 400,
+  "tipo": "application/json; charset=utf-8",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "error": "Hay un bloque vacío."
+  }
+ },
+ {
+  "quien": "pantalla",
+  "pide": "POST /api/admin/vista",
+  "con": "{\"asunto\":\"x\",\"bloques\":[{\"tipo\":\"raro\"}]}",
+  "estado": 400,
+  "tipo": "application/json; charset=utf-8",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "error": "Tipo de bloque desconocido: raro."
+  }
+ },
+ {
+  "quien": "pantalla",
+  "pide": "POST /api/admin/vista",
+  "con": "{\"asunto\":\"x\",\"bloques\":[{\"tipo\":\"titulo\"}]}",
+  "estado": 400,
+  "tipo": "application/json; charset=utf-8",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "error": "titulo: está vacío."
+  }
+ },
+ {
+  "quien": "pantalla",
+  "pide": "POST /api/admin/vista",
+  "con": "{\"asunto\":\"x\",\"bloques\":[{\"tipo\":\"titulo\",\"texto\":\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\"}]}",
+  "estado": 400,
+  "tipo": "application/json; charset=utf-8",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "error": "titulo: es demasiado largo."
+  }
+ },
+ {
+  "quien": "pantalla",
+  "pide": "POST /api/admin/vista",
+  "con": "{\"asunto\":\"x\",\"bloques\":[{\"tipo\":\"boton\",\"url\":\"https://example.test\"}]}",
+  "estado": 400,
+  "tipo": "application/json; charset=utf-8",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "error": "boton: texto: está vacío."
+  }
+ },
+ {
+  "quien": "pantalla",
+  "pide": "POST /api/admin/vista",
+  "con": "{\"asunto\":\"x\",\"bloques\":[{\"tipo\":\"boton\",\"texto\":\"a\",\"url\":\"/suelta\"}]}",
+  "estado": 400,
+  "tipo": "application/json; charset=utf-8",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "error": "boton: url: tiene que ser una dirección https://… completa."
+  }
+ },
+ {
+  "quien": "pantalla",
+  "pide": "POST /api/admin/vista",
+  "con": "{\"asunto\":\"x\",\"bloques\":[{\"tipo\":\"imagen\",\"url\":\"data:image/png;base64,AAA\"}]}",
+  "estado": 400,
+  "tipo": "application/json; charset=utf-8",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "error": "imagen: url: tiene que ser una dirección https://… completa."
+  }
+ },
+ {
+  "quien": "pantalla",
+  "pide": "POST /api/admin/vista",
+  "con": "{\"asunto\":\"x\",\"bloques\":[{\"tipo\":\"imagen\",\"url\":\"https://example.test/i.png\",\"enlace\":\"x\"}]}",
+  "estado": 400,
+  "tipo": "application/json; charset=utf-8",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "error": "imagen: enlace: tiene que ser una dirección https://… completa."
+  }
+ },
+ {
+  "quien": "pantalla",
+  "pide": "POST /api/admin/vista",
+  "con": "{\"asunto\":\"x\",\"bloques\":[{\"tipo\":\"video\",\"gif\":\"https://example.test/x.gif\"}]}",
+  "estado": 400,
+  "tipo": "application/json; charset=utf-8",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "error": "video: url: tiene que ser una dirección https://… completa."
+  }
+ },
+ {
+  "quien": "pantalla",
+  "pide": "POST /api/admin/vista",
+  "con": "{\"asunto\":\"x\",\"bloques\":[{\"tipo\":\"video\",\"url\":\"https://example.test\"}]}",
+  "estado": 400,
+  "tipo": "application/json; charset=utf-8",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "error": "video: gif: tiene que ser una dirección https://… completa."
+  }
+ },
+ {
+  "quien": "pantalla",
+  "pide": "POST /api/admin/vista",
+  "con": "{\"asunto\":\"x\",\"bloques\":[{\"tipo\":\"capacidades\",\"items\":[]}]}",
+  "estado": 400,
+  "tipo": "application/json; charset=utf-8",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "error": "capacidades: entre 1 y 12 tarjetas."
+  }
+ },
+ {
+  "quien": "pantalla",
+  "pide": "POST /api/admin/vista",
+  "con": "{\"asunto\":\"x\",\"bloques\":[{\"tipo\":\"capacidades\",\"items\":[\"a\"]}]}",
+  "estado": 400,
+  "tipo": "application/json; charset=utf-8",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "error": "capacidades: cada tarjeta es { titulo, texto }."
+  }
+ },
+ {
+  "quien": "pantalla",
+  "pide": "POST /api/admin/vista",
+  "con": "{\"asunto\":\"x\",\"bloques\":[{\"tipo\":\"capacidades\",\"items\":[{\"texto\":\"a\"}]}]}",
+  "estado": 400,
+  "tipo": "application/json; charset=utf-8",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "error": "capacidades: título: está vacío."
+  }
+ },
+ {
+  "quien": "pantalla",
+  "pide": "POST /api/admin/vista",
+  "con": "{\"asunto\":\"x\",\"bloques\":[{\"tipo\":\"tabla\"}]}",
+  "estado": 400,
+  "tipo": "application/json; charset=utf-8",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "error": "tabla: entre 1 y 40 filas."
+  }
+ },
+ {
+  "quien": "pantalla",
+  "pide": "POST /api/admin/vista",
+  "con": "{\"asunto\":\"x\",\"bloques\":[{\"tipo\":\"tabla\",\"filas\":[[\"a\"]]}]}",
+  "estado": 400,
+  "tipo": "application/json; charset=utf-8",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "error": "tabla: cada fila es [etiqueta, valor]."
+  }
+ },
+ {
+  "quien": "pantalla",
+  "pide": "POST /api/admin/vista",
+  "con": "{\"asunto\":\"x\",\"bloques\":[{\"tipo\":\"nota\",\"texto\":\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx… (2054)",
+  "estado": 400,
+  "tipo": "application/json; charset=utf-8",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "error": "nota: es demasiado largo."
+  }
+ },
+ {
+  "quien": "pantalla",
+  "pide": "POST /api/admin/vista",
+  "con": "{\"asunto\":\"Todo\",\"bloques\":[{\"tipo\":\"titulo\",\"texto\":\"Hola <b> & \\\"tú\\\"\"},{\"tipo\":\"texto\",\"texto\":\"U… (952)",
+  "estado": 200,
+  "tipo": "application/json; charset=utf-8",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "asunto": "Todo",
+   "html": "<!DOCTYPE html><html lang=\"es\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>Todo</title></head><body style=\"margin:0;padding:0;background:#F4F5F7;font-family:Arial,Helvetica,sans-serif;color:#1E2329;\"><table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" style=\"background:#F4F5F7;\"><tr><td align=\"center\" style=\"padding:24px 12px;\"><table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" style=\"max-width:600px;background:#FFFFFF;border-radius:10px;border:1px solid #E3E6EA;\"><tr><td style=\"padding:28px 32px 8px 32px;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.6;color:#1E2329;\"><h1 style=\"margin:0 0 16px;font-size:22px;line-height:1.3;\">Hola &lt;b&gt; &amp; &quot;tú&quot;</h1><p style=\"margin:0 0 14px;font-size:15px;line-height:1.55;\">Uno <strong>dos</strong> <a href=\"https://example.test/a?b=1&amp;c=2\" style=\"color:#1F4FD8;\">https://example.test/a?b=1&amp;c=2</a>.<br>Otra línea</p><ul style=\"margin:0 0 14px;padding-left:22px;font-size:15px;line-height:1.55;\"><li>a</li><li><strong>b</strong></li></ul><ul style=\"margin:0 0 14px;padding-left:22px;font-size:15px;line-height:1.55;\"><li>c</li></ul><table role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\" style=\"margin:20px 0;\"><tr><td style=\"border-radius:10px;background:#1F4FD8;\"><a href=\"https://example.test/x?a=1&amp;b=2\" style=\"display:inline-block;color:#FFFFFF;text-decoration:none;font-weight:bold;font-size:15px;padding:13px 22px;border-radius:10px;\">Ver</a></td></tr></table><div style=\"margin:0 0 18px;\"><a href=\"https://example.test/v\"><img src=\"https://example.test/d.gif\" alt=\"Ver el vídeo completo\" width=\"512\" style=\"display:block;width:100%;max-width:512px;height:auto;border:0;border-radius:10px;\"></a><div style=\"padding-top:8px;font-size:14px;\"><a href=\"https://example.test/v\" style=\"color:#1F4FD8;font-weight:bold;text-decoration:none;\">&#9654; Ver el vídeo completo</a></div></div><div style=\"margin:0 0 18px;\"><a href=\"https://example.test/v\"><img src=\"https://example.test/d.gif\" alt=\"Mira\" width=\"512\" style=\"display:block;width:100%;max-width:512px;height:auto;border:0;border-radius:10px;\"></a><div style=\"padding-top:8px;font-size:14px;\"><a href=\"https://example.test/v\" style=\"color:#1F4FD8;font-weight:bold;text-decoration:none;\">&#9654; Mira</a></div></div><table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" style=\"margin:0 0 12px;\"><tr><td valign=\"top\" width=\"50%\" style=\"padding:6px;\"><div style=\"background:#F6F8FA;border:1px solid #E3E6EA;border-radius:12px;padding:16px;\"><div style=\"font-size:26px;line-height:1;margin:0 0 10px;\">⚡</div><div style=\"font-weight:bold;font-size:15px;margin:0 0 6px;\">Rápido</div><div style=\"font-size:14px;line-height:1.5;color:#4B5563;\">En <strong>minutos</strong></div></div></td><td valign=\"top\" width=\"50%\" style=\"padding:6px;\"><div style=\"background:#F6F8FA;border:1px solid #E3E6EA;border-radius:12px;padding:16px;\"><div style=\"font-weight:bold;font-size:15px;margin:0 0 6px;\">Seguro</div><div style=\"font-size:14px;line-height:1.5;color:#4B5563;\"></div></div></td></tr><tr><td valign=\"top\" width=\"50%\" style=\"padding:6px;\"><div style=\"background:#F6F8FA;border:1px solid #E3E6EA;border-radius:12px;padding:16px;\"><img src=\"https://example.test/i.png\" width=\"32\" height=\"32\" alt=\"\" style=\"display:block;border:0;margin:0 0 10px;\"><div style=\"font-weight:bold;font-size:15px;margin:0 0 6px;\">Tres</div><div style=\"font-size:14px;line-height:1.5;color:#4B5563;\">x</div></div></td><td width=\"50%\"></td></tr></table><div style=\"margin:0 0 16px;\"><a href=\"https://example.test\"><img src=\"https://example.test/i.png\" alt=\"Foto\" width=\"512\" style=\"display:block;width:100%;max-width:512px;height:auto;border:0;border-radius:10px;\"></a></div><div style=\"margin:0 0 16px;\"><img src=\"http://example.test/i.png\" alt=\"\" width=\"512\" style=\"display:block;width:100%;max-width:512px;height:auto;border:0;border-radius:10px;\"></div><div style=\"font-size:13px;font-weight:bold;letter-spacing:1px;text-transform:uppercase;color:#1F4FD8;margin:6px 0 4px;\">Cobros</div><table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" style=\"font-size:15px;border-top:1px solid #E3E6EA;margin:0 0 18px;\"><tr><td style=\"padding:7px 0;border-bottom:1px solid #E3E6EA;color:#4B5563;\">Pendiente</td><td style=\"padding:7px 0 7px 12px;border-bottom:1px solid #E3E6EA;text-align:right;font-weight:bold;\">1.200,00 €</td></tr><tr><td style=\"padding:7px 0;border-bottom:1px solid #E3E6EA;color:#4B5563;\">Facturas &lt;x&gt;</td><td style=\"padding:7px 0 7px 12px;border-bottom:1px solid #E3E6EA;text-align:right;font-weight:bold;\">3</td></tr></table><table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" style=\"font-size:15px;border-top:1px solid #E3E6EA;margin:0 0 18px;\"><tr><td style=\"padding:7px 0;border-bottom:1px solid #E3E6EA;color:#4B5563;\">a</td><td style=\"padding:7px 0 7px 12px;border-bottom:1px solid #E3E6EA;text-align:right;font-weight:bold;\">b</td></tr></table><p style=\"margin:0 0 14px;font-size:12px;line-height:1.5;color:#4B5563;\">pequeño <strong>x</strong></p><div style=\"height:1px;background:#E3E6EA;margin:20px 0;font-size:1px;line-height:1px;\">&nbsp;</div></td></tr><tr><td style=\"padding:12px 32px 28px 32px;\"><table role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\" style=\"border-top:1px solid #E3E6EA;\"><tr><td valign=\"top\" style=\"padding:16px 14px 0 0;\"><div style=\"width:48px;height:48px;border-radius:10px;background:#0F1B2D;color:#FFFFFF;font-family:Arial,Helvetica,sans-serif;font-weight:bold;font-size:18px;line-height:48px;text-align:center;\">HA</div></td><td valign=\"top\" style=\"padding-top:16px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:1.55;color:#1E2329;\"><div style=\"font-size:15px;font-weight:bold;\">Henry Arce</div><div style=\"color:#1F4FD8;font-weight:bold;letter-spacing:.04em;font-size:11px;text-transform:uppercase;\">Arce Data Lab · Datos, automatización y web</div><div style=\"color:#4B5563;\">Avenida de Catral, 12, 03349 San Isidro (Alicante), España</div><div style=\"padding-top:4px;\"><a href=\"https://arcedatalab.com/\" style=\"color:#1E2329;text-decoration:none;\">arcedatalab.com</a> · <a href=\"mailto:henry@arcedatalab.com\" style=\"color:#1E2329;text-decoration:none;\">henry@arcedatalab.com</a></div></td></tr></table></td></tr></table></td></tr></table></body></html>",
+   "texto": "HOLA <B> & \"TÚ\"\n\nUno dos https://example.test/a?b=1&c=2.\nOtra línea\r\n\r\n- a\n- b\n\n• c\n\nVer: https://example.test/x?a=1&b=2\n\nVer el vídeo completo: https://example.test/v\n\nMira: https://example.test/v\n\n- Rápido: En minutos\n- Seguro\n- Tres: x\n\n[Foto] https://example.test\n\nCOBROS\nPendiente: 1.200,00 €\nFacturas <x>: 3\n\na: b\n\npequeño x\n\n---\n\n--\nHenry Arce\nArce Data Lab · Datos, automatización y web\nAvenida de Catral, 12, 03349 San Isidro (Alicante), España\narcedatalab.com · henry@arcedatalab.com"
+  }
+ },
+ {
+  "quien": "pantalla",
+  "pide": "POST /api/admin/probar",
+  "con": "{\"para\":\"ana@example.test\",\"asunto\":\"Prueba\",\"bloques\":[{\"tipo\":\"titulo\",\"texto\":\"Hola <b> & \\\"tú\\\"\"},{\"tipo\":\"texto\",\"texto\":\"Uno **dos** https://example.test/a?b=1&c=2.\\nOtra línea\\r\\n\\r\\n- a\\n- **b**\\n\\n• c\"}]}",
+  "estado": 200,
+  "tipo": "application/json; charset=utf-8",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "id": 9,
+   "enviado": true,
+   "adjuntos": 0
+  }
+ },
+ {
+  "quien": "pantalla",
+  "pide": "POST /api/admin/probar",
+  "con": "{\"asunto\":\"Prueba\"}",
+  "estado": 400,
+  "tipo": "application/json; charset=utf-8",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "error": "para: falta el destinatario."
+  }
+ },
+ {
+  "quien": "pantalla",
+  "pide": "POST /api/admin/vista",
+  "con": "\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx… (317442)",
+  "estado": 413,
+  "tipo": "application/json; charset=utf-8",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "error": "Demasiado grande."
+  }
+ },
+ {
+  "quien": "pantalla",
+  "pide": "GET /api/admin/envios",
+  "estado": 200,
+  "tipo": "application/json; charset=utf-8",
+  "destino": "",
+  "cookies": [],
+  "datos": [
+   {
+    "id": 9,
+    "app": "mail",
+    "para": "ana@example.test",
+    "asunto": "Prueba",
+    "estado": "enviado",
+    "motivo": "",
+    "creado": "<ahora>"
+   },
+   {
+    "id": 8,
+    "app": "soporte",
+    "para": "ana@example.test",
+    "asunto": "x",
+    "estado": "fallido",
+    "motivo": "No se ha podido conectar con Resend.",
+    "creado": "<ahora>"
+   },
+   {
+    "id": 7,
+    "app": "soporte",
+    "para": "ana@example.test",
+    "asunto": "x",
+    "estado": "fallido",
+    "motivo": "Resend lo ha rechazado (422).",
+    "creado": "<ahora>"
+   },
+   {
+    "id": 6,
+    "app": "captacion",
+    "para": "ana@example.test",
+    "asunto": "x",
+    "estado": "enviado",
+    "motivo": "",
+    "creado": "<ahora>"
+   },
+   {
+    "id": 5,
+    "app": "captacion",
+    "para": "fabrica@example.test",
+    "asunto": "Hola Bcc: x",
+    "estado": "enviado",
+    "motivo": "",
+    "creado": "<ahora>"
+   },
+   {
+    "id": 4,
+    "app": "sindri",
+    "para": "ana@example.test",
+    "asunto": "Con el remitente de siempre",
+    "estado": "enviado",
+    "motivo": "",
+    "creado": "<ahora>"
+   },
+   {
+    "id": 3,
+    "app": "soporte",
+    "para": "ana@example.test",
+    "asunto": "x",
+    "estado": "enviado",
+    "motivo": "",
+    "creado": "<ahora>"
+   },
+   {
+    "id": 2,
+    "app": "soporte",
+    "para": "ana@example.test, luz@example.test, eva@example.test",
+    "asunto": "x",
+    "estado": "enviado",
+    "motivo": "",
+    "creado": "<ahora>"
+   },
+   {
+    "id": 1,
+    "app": "soporte",
+    "para": "ana@example.test, luz@example.test",
+    "asunto": "Todo",
+    "estado": "enviado",
+    "motivo": "",
+    "creado": "<ahora>"
+   }
+  ]
+ },
+ {
+  "quien": "pantalla",
+  "pide": "GET /api/admin/envios?app=sindri",
+  "estado": 200,
+  "tipo": "application/json; charset=utf-8",
+  "destino": "",
+  "cookies": [],
+  "datos": [
+   {
+    "id": 4,
+    "app": "sindri",
+    "para": "ana@example.test",
+    "asunto": "Con el remitente de siempre",
+    "estado": "enviado",
+    "motivo": "",
+    "creado": "<ahora>"
+   }
+  ]
+ },
+ {
+  "quien": "pantalla",
+  "pide": "GET /api/admin/envios?q=remitente",
+  "estado": 200,
+  "tipo": "application/json; charset=utf-8",
+  "destino": "",
+  "cookies": [],
+  "datos": [
+   {
+    "id": 4,
+    "app": "sindri",
+    "para": "ana@example.test",
+    "asunto": "Con el remitente de siempre",
+    "estado": "enviado",
+    "motivo": "",
+    "creado": "<ahora>"
+   }
+  ]
+ },
+ {
+  "quien": "pantalla",
+  "pide": "GET /api/admin/envios?q=luz&app=soporte",
+  "estado": 200,
+  "tipo": "application/json; charset=utf-8",
+  "destino": "",
+  "cookies": [],
+  "datos": [
+   {
+    "id": 2,
+    "app": "soporte",
+    "para": "ana@example.test, luz@example.test, eva@example.test",
+    "asunto": "x",
+    "estado": "enviado",
+    "motivo": "",
+    "creado": "<ahora>"
+   },
+   {
+    "id": 1,
+    "app": "soporte",
+    "para": "ana@example.test, luz@example.test",
+    "asunto": "Todo",
+    "estado": "enviado",
+    "motivo": "",
+    "creado": "<ahora>"
+   }
+  ]
+ },
+ {
+  "quien": "pantalla",
+  "pide": "GET /api/admin/envios/1",
+  "estado": 200,
+  "tipo": "application/json; charset=utf-8",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "id": 1,
+   "app": "soporte",
+   "para": "ana@example.test, luz@example.test",
+   "asunto": "Todo",
+   "estado": "enviado",
+   "motivo": "",
+   "resend_id": "re_1",
+   "html": "<!DOCTYPE html><html lang=\"es\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>Todo</title></head><body style=\"margin:0;padding:0;background:#F4F5F7;font-family:Arial,Helvetica,sans-serif;color:#1E2329;\"><table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" style=\"background:#F4F5F7;\"><tr><td align=\"center\" style=\"padding:24px 12px;\"><table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" style=\"max-width:600px;background:#FFFFFF;border-radius:10px;border:1px solid #E3E6EA;\"><tr><td style=\"padding:28px 32px 8px 32px;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.6;color:#1E2329;\"><h1 style=\"margin:0 0 16px;font-size:22px;line-height:1.3;\">Hola &lt;b&gt; &amp; &quot;tú&quot;</h1><p style=\"margin:0 0 14px;font-size:15px;line-height:1.55;\">Uno <strong>dos</strong> <a href=\"https://example.test/a?b=1&amp;c=2\" style=\"color:#1F4FD8;\">https://example.test/a?b=1&amp;c=2</a>.<br>Otra línea</p><ul style=\"margin:0 0 14px;padding-left:22px;font-size:15px;line-height:1.55;\"><li>a</li><li><strong>b</strong></li></ul><ul style=\"margin:0 0 14px;padding-left:22px;font-size:15px;line-height:1.55;\"><li>c</li></ul><table role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\" style=\"margin:20px 0;\"><tr><td style=\"border-radius:10px;background:#1F4FD8;\"><a href=\"https://example.test/x?a=1&amp;b=2\" style=\"display:inline-block;color:#FFFFFF;text-decoration:none;font-weight:bold;font-size:15px;padding:13px 22px;border-radius:10px;\">Ver</a></td></tr></table><div style=\"margin:0 0 18px;\"><a href=\"https://example.test/v\"><img src=\"https://example.test/d.gif\" alt=\"Ver el vídeo completo\" width=\"512\" style=\"display:block;width:100%;max-width:512px;height:auto;border:0;border-radius:10px;\"></a><div style=\"padding-top:8px;font-size:14px;\"><a href=\"https://example.test/v\" style=\"color:#1F4FD8;font-weight:bold;text-decoration:none;\">&#9654; Ver el vídeo completo</a></div></div><div style=\"margin:0 0 18px;\"><a href=\"https://example.test/v\"><img src=\"https://example.test/d.gif\" alt=\"Mira\" width=\"512\" style=\"display:block;width:100%;max-width:512px;height:auto;border:0;border-radius:10px;\"></a><div style=\"padding-top:8px;font-size:14px;\"><a href=\"https://example.test/v\" style=\"color:#1F4FD8;font-weight:bold;text-decoration:none;\">&#9654; Mira</a></div></div><table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" style=\"margin:0 0 12px;\"><tr><td valign=\"top\" width=\"50%\" style=\"padding:6px;\"><div style=\"background:#F6F8FA;border:1px solid #E3E6EA;border-radius:12px;padding:16px;\"><div style=\"font-size:26px;line-height:1;margin:0 0 10px;\">⚡</div><div style=\"font-weight:bold;font-size:15px;margin:0 0 6px;\">Rápido</div><div style=\"font-size:14px;line-height:1.5;color:#4B5563;\">En <strong>minutos</strong></div></div></td><td valign=\"top\" width=\"50%\" style=\"padding:6px;\"><div style=\"background:#F6F8FA;border:1px solid #E3E6EA;border-radius:12px;padding:16px;\"><div style=\"font-weight:bold;font-size:15px;margin:0 0 6px;\">Seguro</div><div style=\"font-size:14px;line-height:1.5;color:#4B5563;\"></div></div></td></tr><tr><td valign=\"top\" width=\"50%\" style=\"padding:6px;\"><div style=\"background:#F6F8FA;border:1px solid #E3E6EA;border-radius:12px;padding:16px;\"><img src=\"https://example.test/i.png\" width=\"32\" height=\"32\" alt=\"\" style=\"display:block;border:0;margin:0 0 10px;\"><div style=\"font-weight:bold;font-size:15px;margin:0 0 6px;\">Tres</div><div style=\"font-size:14px;line-height:1.5;color:#4B5563;\">x</div></div></td><td width=\"50%\"></td></tr></table><div style=\"margin:0 0 16px;\"><a href=\"https://example.test\"><img src=\"https://example.test/i.png\" alt=\"Foto\" width=\"512\" style=\"display:block;width:100%;max-width:512px;height:auto;border:0;border-radius:10px;\"></a></div><div style=\"margin:0 0 16px;\"><img src=\"http://example.test/i.png\" alt=\"\" width=\"512\" style=\"display:block;width:100%;max-width:512px;height:auto;border:0;border-radius:10px;\"></div><div style=\"font-size:13px;font-weight:bold;letter-spacing:1px;text-transform:uppercase;color:#1F4FD8;margin:6px 0 4px;\">Cobros</div><table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" style=\"font-size:15px;border-top:1px solid #E3E6EA;margin:0 0 18px;\"><tr><td style=\"padding:7px 0;border-bottom:1px solid #E3E6EA;color:#4B5563;\">Pendiente</td><td style=\"padding:7px 0 7px 12px;border-bottom:1px solid #E3E6EA;text-align:right;font-weight:bold;\">1.200,00 €</td></tr><tr><td style=\"padding:7px 0;border-bottom:1px solid #E3E6EA;color:#4B5563;\">Facturas &lt;x&gt;</td><td style=\"padding:7px 0 7px 12px;border-bottom:1px solid #E3E6EA;text-align:right;font-weight:bold;\">3</td></tr></table><table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" style=\"font-size:15px;border-top:1px solid #E3E6EA;margin:0 0 18px;\"><tr><td style=\"padding:7px 0;border-bottom:1px solid #E3E6EA;color:#4B5563;\">a</td><td style=\"padding:7px 0 7px 12px;border-bottom:1px solid #E3E6EA;text-align:right;font-weight:bold;\">b</td></tr></table><p style=\"margin:0 0 14px;font-size:12px;line-height:1.5;color:#4B5563;\">pequeño <strong>x</strong></p><div style=\"height:1px;background:#E3E6EA;margin:20px 0;font-size:1px;line-height:1px;\">&nbsp;</div></td></tr><tr><td style=\"padding:12px 32px 28px 32px;\"><table role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\" style=\"border-top:1px solid #E3E6EA;\"><tr><td valign=\"top\" style=\"padding:16px 14px 0 0;\"><div style=\"width:48px;height:48px;border-radius:10px;background:#0F1B2D;color:#FFFFFF;font-family:Arial,Helvetica,sans-serif;font-weight:bold;font-size:18px;line-height:48px;text-align:center;\">HA</div></td><td valign=\"top\" style=\"padding-top:16px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:1.55;color:#1E2329;\"><div style=\"font-size:15px;font-weight:bold;\">Henry Arce</div><div style=\"color:#1F4FD8;font-weight:bold;letter-spacing:.04em;font-size:11px;text-transform:uppercase;\">Arce Data Lab · Datos, automatización y web</div><div style=\"color:#4B5563;\">Avenida de Catral, 12, 03349 San Isidro (Alicante), España</div><div style=\"padding-top:4px;\"><a href=\"https://arcedatalab.com/\" style=\"color:#1E2329;text-decoration:none;\">arcedatalab.com</a> · <a href=\"mailto:henry@arcedatalab.com\" style=\"color:#1E2329;text-decoration:none;\">henry@arcedatalab.com</a></div></td></tr></table></td></tr></table></td></tr></table></body></html>",
+   "creado": "<ahora>",
+   "adjuntos": ""
+  }
+ },
+ {
+  "quien": "pantalla",
+  "pide": "GET /api/admin/envios/999",
+  "estado": 404,
+  "tipo": "application/json; charset=utf-8",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "error": "No existe."
+  }
+ },
+ {
+  "quien": "pantalla",
+  "pide": "GET /api/admin/envios/x",
+  "estado": 404,
+  "tipo": "application/json; charset=utf-8",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "error": "No existe."
+  }
+ },
+ {
+  "quien": "pantalla",
+  "pide": "POST /api/admin/recursos",
+  "con": "{\"nombre\":\"Demo Facturación.GIF\",\"datos\":\"R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7\"}",
+  "estado": 200,
+  "tipo": "application/json; charset=utf-8",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "nombre": "demo-facturacion.gif"
+  }
+ },
+ {
+  "quien": "pantalla",
+  "pide": "POST /api/admin/recursos",
+  "con": "{\"nombre\":\"falso.png\",\"datos\":\"R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7\"}",
+  "estado": 400,
+  "tipo": "application/json; charset=utf-8",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "error": "El fichero no es la imagen que dice su nombre."
+  }
+ },
+ {
+  "quien": "pantalla",
+  "pide": "POST /api/admin/recursos",
+  "con": "{\"nombre\":\"../../x.gif\",\"datos\":\"R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7\"}",
+  "estado": 200,
+  "tipo": "application/json; charset=utf-8",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "nombre": "x.gif"
+  }
+ },
+ {
+  "quien": "pantalla",
+  "pide": "POST /api/admin/recursos",
+  "con": "{\"nombre\":\"logo.png\",\"datos\":\"iVBORw0KGgoAAAAAAAAAAAAAAAAAAAAAAAAAAA==\"}",
+  "estado": 200,
+  "tipo": "application/json; charset=utf-8",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "nombre": "logo.png"
+  }
+ },
+ {
+  "quien": "pantalla",
+  "pide": "POST /api/admin/recursos",
+  "con": "{\"nombre\":\"a.svg\",\"datos\":\"R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7\"}",
+  "estado": 400,
+  "tipo": "application/json; charset=utf-8",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "error": "Nombre: PNG, JPG, GIF o WEBP, con letras, números o guiones."
+  }
+ },
+ {
+  "quien": "pantalla",
+  "pide": "POST /api/admin/recursos",
+  "con": "{\"nombre\":\"a.gif\",\"datos\":\"\"}",
+  "estado": 400,
+  "tipo": "application/json; charset=utf-8",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "error": "El fichero está vacío."
+  }
+ },
+ {
+  "quien": "pantalla",
+  "pide": "POST /api/admin/recursos",
+  "con": "{\"nombre\":\"\",\"datos\":\"R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7\"}",
+  "estado": 400,
+  "tipo": "application/json; charset=utf-8",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "error": "Nombre: PNG, JPG, GIF o WEBP, con letras, números o guiones."
+  }
+ },
+ {
+  "quien": "pantalla",
+  "pide": "POST /api/admin/recursos",
+  "con": "{\"nombre\":\"g.gif\",\"datos\":\"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA… (11184841)",
+  "estado": 400,
+  "tipo": "application/json; charset=utf-8",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "error": "Como mucho 8 MB (para un GIF en el móvil, mejor 3-4 MB)."
+  }
+ },
+ {
+  "recursos": [
+   {
+    "nombre": "demo-facturacion.gif",
+    "bytes": 42,
+    "fecha": "<ahora>"
+   },
+   {
+    "nombre": "logo.png",
+    "bytes": 28,
+    "fecha": "<ahora>"
+   },
+   {
+    "nombre": "x.gif",
+    "bytes": 42,
+    "fecha": "<ahora>"
+   }
+  ]
+ },
+ {
+  "quien": "nadie",
+  "pide": "GET /r/demo-facturacion.gif",
+  "estado": 200,
+  "tipo": "image/gif",
+  "destino": "",
+  "cache": "public, max-age=86400",
+  "cookies": [],
+  "datos": "bytes:42"
+ },
+ {
+  "quien": "nadie",
+  "pide": "GET /r/logo.png",
+  "estado": 200,
+  "tipo": "image/png",
+  "destino": "",
+  "cache": "public, max-age=86400",
+  "cookies": [],
+  "datos": "bytes:28"
+ },
+ {
+  "quien": "nadie",
+  "pide": "GET /r/no.png",
+  "estado": 404,
+  "tipo": "",
+  "destino": "",
+  "cache": "",
+  "cookies": [],
+  "datos": ""
+ },
+ {
+  "quien": "nadie",
+  "pide": "GET /r/..%2Fmail.db",
+  "estado": 404,
+  "tipo": "",
+  "destino": "",
+  "cache": "",
+  "cookies": [],
+  "datos": ""
+ },
+ {
+  "quien": "nadie",
+  "pide": "GET /r/mail.db",
+  "estado": 404,
+  "tipo": "",
+  "destino": "",
+  "cache": "",
+  "cookies": [],
+  "datos": ""
+ },
+ {
+  "quien": "pantalla",
+  "pide": "DELETE /api/admin/recursos/logo.png",
+  "estado": 200,
+  "tipo": "application/json; charset=utf-8",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "ok": true
+  }
+ },
+ {
+  "quien": "pantalla",
+  "pide": "DELETE /api/admin/recursos/mail.db",
+  "estado": 400,
+  "tipo": "application/json; charset=utf-8",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "error": "Nombre no válido."
+  }
+ },
+ {
+  "quien": "nadie",
+  "pide": "GET /r/logo.png",
+  "estado": 404,
+  "tipo": "",
+  "destino": "",
+  "cache": "",
+  "cookies": [],
+  "datos": ""
+ },
+ {
+  "quien": "pantalla",
+  "pide": "DELETE /api/admin/llaves/1",
+  "estado": 200,
+  "tipo": "application/json; charset=utf-8",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "ok": true
+  }
+ },
+ {
+  "quien": "pantalla",
+  "pide": "DELETE /api/admin/llaves/999",
+  "estado": 200,
+  "tipo": "application/json; charset=utf-8",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "ok": true
+  }
+ },
+ {
+  "quien": "soporte",
+  "pide": "POST /api/enviar",
+  "con": "{\"para\":\"ana@example.test\",\"asunto\":\"x\",\"mensaje\":\"y\"}",
+  "estado": 401,
+  "tipo": "application/json; charset=utf-8",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "error": "Llave no válida o revocada."
+  }
+ },
+ {
+  "quien": "pantalla",
+  "pide": "POST /api/admin/llaves",
+  "con": "{\"app\":\"tareas\"}",
+  "estado": 200,
+  "tipo": "application/json; charset=utf-8",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "llave": "<llave>"
+  }
+ },
+ {
+  "quien": "tareas, la 31",
+  "pide": "POST /api/vista",
+  "con": "{\"para\":\"ana@example.test\",\"asunto\":\"x\",\"mensaje\":\"y\"}",
+  "estado": 429,
+  "tipo": "application/json; charset=utf-8",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "error": "Demasiados envíos seguidos: espera un minuto."
+  }
+ },
+ {
+  "quien": "pantalla",
+  "pide": "GET /api/admin/llaves",
+  "estado": 200,
+  "tipo": "application/json; charset=utf-8",
+  "destino": "",
+  "cookies": [],
+  "datos": [
+   {
+    "id": 3,
+    "app": "captacion",
+    "remitente": "henry@example.test",
+    "creada": "<ahora>",
+    "usada": "<ahora>",
+    "revocada": null
+   },
+   {
+    "id": 2,
+    "app": "sindri",
+    "remitente": "",
+    "creada": "<ahora>",
+    "usada": "<ahora>",
+    "revocada": null
+   },
+   {
+    "id": 4,
+    "app": "tareas",
+    "remitente": "",
+    "creada": "<ahora>",
+    "usada": "<ahora>",
+    "revocada": null
+   },
+   {
+    "id": 1,
+    "app": "soporte",
+    "remitente": "Casa Demo · Soporte <soporte@example.test>",
+    "creada": "<ahora>",
+    "usada": "<ahora>",
+    "revocada": "<ahora>"
+   }
+  ]
+ },
+ {
+  "quien": "pantalla",
+  "pide": "POST /api/admin/salir",
+  "con": "{}",
+  "estado": 200,
+  "tipo": "application/json; charset=utf-8",
+  "destino": "",
+  "cookies": [
+   "mail_sesion=; Path=/; Expires=<fecha>"
+  ],
+  "datos": {
+   "salir": "login"
+  }
+ },
+ {
+  "guardado": {
+   "llave": [
+    {
+     "id": 1,
+     "app": "soporte",
+     "remitente": "Casa Demo · Soporte <soporte@example.test>",
+     "creada": "<ahora>",
+     "usada": "<ahora>",
+     "revocada": "<ahora>",
+     "hash": 64
+    },
+    {
+     "id": 2,
+     "app": "sindri",
+     "remitente": "",
+     "creada": "<ahora>",
+     "usada": "<ahora>",
+     "revocada": null,
+     "hash": 64
+    },
+    {
+     "id": 3,
+     "app": "captacion",
+     "remitente": "henry@example.test",
+     "creada": "<ahora>",
+     "usada": "<ahora>",
+     "revocada": null,
+     "hash": 64
+    },
+    {
+     "id": 4,
+     "app": "tareas",
+     "remitente": "",
+     "creada": "<ahora>",
+     "usada": "<ahora>",
+     "revocada": null,
+     "hash": 64
+    }
+   ],
+   "envio": [
+    {
+     "id": 1,
+     "app": "soporte",
+     "para": "ana@example.test, luz@example.test",
+     "asunto": "Todo",
+     "estado": "enviado",
+     "motivo": "",
+     "resend_id": "re_1",
+     "html": "<!DOCTYPE html><html lang=\"es\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>Todo</title></head><body style=\"margin:0;padding:0;background:#F4F5F7;font-family:Arial,Helvetica,sans-serif;color:#1E2329;\"><table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" style=\"background:#F4F5F7;\"><tr><td align=\"center\" style=\"padding:24px 12px;\"><table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" style=\"max-width:600px;background:#FFFFFF;border-radius:10px;border:1px solid #E3E6EA;\"><tr><td style=\"padding:28px 32px 8px 32px;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.6;color:#1E2329;\"><h1 style=\"margin:0 0 16px;font-size:22px;line-height:1.3;\">Hola &lt;b&gt; &amp; &quot;tú&quot;</h1><p style=\"margin:0 0 14px;font-size:15px;line-height:1.55;\">Uno <strong>dos</strong> <a href=\"https://example.test/a?b=1&amp;c=2\" style=\"color:#1F4FD8;\">https://example.test/a?b=1&amp;c=2</a>.<br>Otra línea</p><ul style=\"margin:0 0 14px;padding-left:22px;font-size:15px;line-height:1.55;\"><li>a</li><li><strong>b</strong></li></ul><ul style=\"margin:0 0 14px;padding-left:22px;font-size:15px;line-height:1.55;\"><li>c</li></ul><table role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\" style=\"margin:20px 0;\"><tr><td style=\"border-radius:10px;background:#1F4FD8;\"><a href=\"https://example.test/x?a=1&amp;b=2\" style=\"display:inline-block;color:#FFFFFF;text-decoration:none;font-weight:bold;font-size:15px;padding:13px 22px;border-radius:10px;\">Ver</a></td></tr></table><div style=\"margin:0 0 18px;\"><a href=\"https://example.test/v\"><img src=\"https://example.test/d.gif\" alt=\"Ver el vídeo completo\" width=\"512\" style=\"display:block;width:100%;max-width:512px;height:auto;border:0;border-radius:10px;\"></a><div style=\"padding-top:8px;font-size:14px;\"><a href=\"https://example.test/v\" style=\"color:#1F4FD8;font-weight:bold;text-decoration:none;\">&#9654; Ver el vídeo completo</a></div></div><div style=\"margin:0 0 18px;\"><a href=\"https://example.test/v\"><img src=\"https://example.test/d.gif\" alt=\"Mira\" width=\"512\" style=\"display:block;width:100%;max-width:512px;height:auto;border:0;border-radius:10px;\"></a><div style=\"padding-top:8px;font-size:14px;\"><a href=\"https://example.test/v\" style=\"color:#1F4FD8;font-weight:bold;text-decoration:none;\">&#9654; Mira</a></div></div><table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" style=\"margin:0 0 12px;\"><tr><td valign=\"top\" width=\"50%\" style=\"padding:6px;\"><div style=\"background:#F6F8FA;border:1px solid #E3E6EA;border-radius:12px;padding:16px;\"><div style=\"font-size:26px;line-height:1;margin:0 0 10px;\">⚡</div><div style=\"font-weight:bold;font-size:15px;margin:0 0 6px;\">Rápido</div><div style=\"font-size:14px;line-height:1.5;color:#4B5563;\">En <strong>minutos</strong></div></div></td><td valign=\"top\" width=\"50%\" style=\"padding:6px;\"><div style=\"background:#F6F8FA;border:1px solid #E3E6EA;border-radius:12px;padding:16px;\"><div style=\"font-weight:bold;font-size:15px;margin:0 0 6px;\">Seguro</div><div style=\"font-size:14px;line-height:1.5;color:#4B5563;\"></div></div></td></tr><tr><td valign=\"top\" width=\"50%\" style=\"padding:6px;\"><div style=\"background:#F6F8FA;border:1px solid #E3E6EA;border-radius:12px;padding:16px;\"><img src=\"https://example.test/i.png\" width=\"32\" height=\"32\" alt=\"\" style=\"display:block;border:0;margin:0 0 10px;\"><div style=\"font-weight:bold;font-size:15px;margin:0 0 6px;\">Tres</div><div style=\"font-size:14px;line-height:1.5;color:#4B5563;\">x</div></div></td><td width=\"50%\"></td></tr></table><div style=\"margin:0 0 16px;\"><a href=\"https://example.test\"><img src=\"https://example.test/i.png\" alt=\"Foto\" width=\"512\" style=\"display:block;width:100%;max-width:512px;height:auto;border:0;border-radius:10px;\"></a></div><div style=\"margin:0 0 16px;\"><img src=\"http://example.test/i.png\" alt=\"\" width=\"512\" style=\"display:block;width:100%;max-width:512px;height:auto;border:0;border-radius:10px;\"></div><div style=\"font-size:13px;font-weight:bold;letter-spacing:1px;text-transform:uppercase;color:#1F4FD8;margin:6px 0 4px;\">Cobros</div><table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" style=\"font-size:15px;border-top:1px solid #E3E6EA;margin:0 0 18px;\"><tr><td style=\"padding:7px 0;border-bottom:1px solid #E3E6EA;color:#4B5563;\">Pendiente</td><td style=\"padding:7px 0 7px 12px;border-bottom:1px solid #E3E6EA;text-align:right;font-weight:bold;\">1.200,00 €</td></tr><tr><td style=\"padding:7px 0;border-bottom:1px solid #E3E6EA;color:#4B5563;\">Facturas &lt;x&gt;</td><td style=\"padding:7px 0 7px 12px;border-bottom:1px solid #E3E6EA;text-align:right;font-weight:bold;\">3</td></tr></table><table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" style=\"font-size:15px;border-top:1px solid #E3E6EA;margin:0 0 18px;\"><tr><td style=\"padding:7px 0;border-bottom:1px solid #E3E6EA;color:#4B5563;\">a</td><td style=\"padding:7px 0 7px 12px;border-bottom:1px solid #E3E6EA;text-align:right;font-weight:bold;\">b</td></tr></table><p style=\"margin:0 0 14px;font-size:12px;line-height:1.5;color:#4B5563;\">pequeño <strong>x</strong></p><div style=\"height:1px;background:#E3E6EA;margin:20px 0;font-size:1px;line-height:1px;\">&nbsp;</div></td></tr><tr><td style=\"padding:12px 32px 28px 32px;\"><table role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\" style=\"border-top:1px solid #E3E6EA;\"><tr><td valign=\"top\" style=\"padding:16px 14px 0 0;\"><div style=\"width:48px;height:48px;border-radius:10px;background:#0F1B2D;color:#FFFFFF;font-family:Arial,Helvetica,sans-serif;font-weight:bold;font-size:18px;line-height:48px;text-align:center;\">HA</div></td><td valign=\"top\" style=\"padding-top:16px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:1.55;color:#1E2329;\"><div style=\"font-size:15px;font-weight:bold;\">Henry Arce</div><div style=\"color:#1F4FD8;font-weight:bold;letter-spacing:.04em;font-size:11px;text-transform:uppercase;\">Arce Data Lab · Datos, automatización y web</div><div style=\"color:#4B5563;\">Avenida de Catral, 12, 03349 San Isidro (Alicante), España</div><div style=\"padding-top:4px;\"><a href=\"https://arcedatalab.com/\" style=\"color:#1E2329;text-decoration:none;\">arcedatalab.com</a> · <a href=\"mailto:henry@arcedatalab.com\" style=\"color:#1E2329;text-decoration:none;\">henry@arcedatalab.com</a></div></td></tr></table></td></tr></table></td></tr></table></body></html>",
+     "adjuntos": "",
+     "creado": "<ahora>"
+    },
+    {
+     "id": 2,
+     "app": "soporte",
+     "para": "ana@example.test, luz@example.test, eva@example.test",
+     "asunto": "x",
+     "estado": "enviado",
+     "motivo": "",
+     "resend_id": "re_2",
+     "html": "<!DOCTYPE html><html lang=\"es\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>x</title></head><body style=\"margin:0;padding:0;background:#F4F5F7;font-family:Arial,Helvetica,sans-serif;color:#1E2329;\"><table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" style=\"background:#F4F5F7;\"><tr><td align=\"center\" style=\"padding:24px 12px;\"><table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" style=\"max-width:600px;background:#FFFFFF;border-radius:10px;border:1px solid #E3E6EA;\"><tr><td style=\"padding:28px 32px 8px 32px;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.6;color:#1E2329;\"><p style=\"margin:0 0 14px;font-size:15px;line-height:1.55;\">y</p><table role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\" style=\"margin:20px 0;\"><tr><td style=\"border-radius:10px;background:#1F4FD8;\"><a href=\"https://example.test\" style=\"display:inline-block;color:#FFFFFF;text-decoration:none;font-weight:bold;font-size:15px;padding:13px 22px;border-radius:10px;\">Abrir</a></td></tr></table></td></tr><tr><td style=\"padding:12px 32px 28px 32px;\"><table role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\" style=\"border-top:1px solid #E3E6EA;\"><tr><td valign=\"top\" style=\"padding:16px 14px 0 0;\"><div style=\"width:48px;height:48px;border-radius:10px;background:#0F1B2D;color:#FFFFFF;font-family:Arial,Helvetica,sans-serif;font-weight:bold;font-size:18px;line-height:48px;text-align:center;\">HA</div></td><td valign=\"top\" style=\"padding-top:16px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:1.55;color:#1E2329;\"><div style=\"font-size:15px;font-weight:bold;\">Henry Arce</div><div style=\"color:#1F4FD8;font-weight:bold;letter-spacing:.04em;font-size:11px;text-transform:uppercase;\">Arce Data Lab · Datos, automatización y web</div><div style=\"color:#4B5563;\">Avenida de Catral, 12, 03349 San Isidro (Alicante), España</div><div style=\"padding-top:4px;\"><a href=\"https://arcedatalab.com/\" style=\"color:#1E2329;text-decoration:none;\">arcedatalab.com</a> · <a href=\"mailto:henry@arcedatalab.com\" style=\"color:#1E2329;text-decoration:none;\">henry@arcedatalab.com</a></div></td></tr></table></td></tr></table></td></tr></table></body></html>",
+     "adjuntos": "",
+     "creado": "<ahora>"
+    },
+    {
+     "id": 3,
+     "app": "soporte",
+     "para": "ana@example.test",
+     "asunto": "x",
+     "estado": "enviado",
+     "motivo": "",
+     "resend_id": "re_3",
+     "html": "<!DOCTYPE html><html lang=\"es\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>x</title></head><body style=\"margin:0;padding:0;background:#F4F5F7;font-family:Arial,Helvetica,sans-serif;color:#1E2329;\"><table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" style=\"background:#F4F5F7;\"><tr><td align=\"center\" style=\"padding:24px 12px;\"><table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" style=\"max-width:600px;background:#FFFFFF;border-radius:10px;border:1px solid #E3E6EA;\"><tr><td style=\"padding:28px 32px 8px 32px;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.6;color:#1E2329;\"><p style=\"margin:0 0 14px;font-size:15px;line-height:1.55;\">y</p></td></tr><tr><td style=\"padding:12px 32px 28px 32px;\"><table role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\" style=\"border-top:1px solid #E3E6EA;\"><tr><td valign=\"top\" style=\"padding:16px 14px 0 0;\"><div style=\"width:48px;height:48px;border-radius:10px;background:#0F1B2D;color:#FFFFFF;font-family:Arial,Helvetica,sans-serif;font-weight:bold;font-size:18px;line-height:48px;text-align:center;\">HA</div></td><td valign=\"top\" style=\"padding-top:16px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:1.55;color:#1E2329;\"><div style=\"font-size:15px;font-weight:bold;\">Henry Arce</div><div style=\"color:#1F4FD8;font-weight:bold;letter-spacing:.04em;font-size:11px;text-transform:uppercase;\">Arce Data Lab · Datos, automatización y web</div><div style=\"color:#4B5563;\">Avenida de Catral, 12, 03349 San Isidro (Alicante), España</div><div style=\"padding-top:4px;\"><a href=\"https://arcedatalab.com/\" style=\"color:#1E2329;text-decoration:none;\">arcedatalab.com</a> · <a href=\"mailto:henry@arcedatalab.com\" style=\"color:#1E2329;text-decoration:none;\">henry@arcedatalab.com</a></div></td></tr></table></td></tr></table></td></tr></table></body></html>",
+     "adjuntos": "F-2026-0001.pdf, Año nuevo.csv",
+     "creado": "<ahora>"
+    },
+    {
+     "id": 4,
+     "app": "sindri",
+     "para": "ana@example.test",
+     "asunto": "Con el remitente de siempre",
+     "estado": "enviado",
+     "motivo": "",
+     "resend_id": "re_4",
+     "html": "<!DOCTYPE html><html lang=\"es\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>Con el remitente de siempre</title></head><body style=\"margin:0;padding:0;background:#F4F5F7;font-family:Arial,Helvetica,sans-serif;color:#1E2329;\"><table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" style=\"background:#F4F5F7;\"><tr><td align=\"center\" style=\"padding:24px 12px;\"><table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" style=\"max-width:600px;background:#FFFFFF;border-radius:10px;border:1px solid #E3E6EA;\"><tr><td style=\"padding:28px 32px 8px 32px;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.6;color:#1E2329;\"><p style=\"margin:0 0 14px;font-size:15px;line-height:1.55;\">y</p></td></tr><tr><td style=\"padding:12px 32px 28px 32px;\"><table role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\" style=\"border-top:1px solid #E3E6EA;\"><tr><td valign=\"top\" style=\"padding:16px 14px 0 0;\"><div style=\"width:48px;height:48px;border-radius:10px;background:#0F1B2D;color:#FFFFFF;font-family:Arial,Helvetica,sans-serif;font-weight:bold;font-size:18px;line-height:48px;text-align:center;\">HA</div></td><td valign=\"top\" style=\"padding-top:16px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:1.55;color:#1E2329;\"><div style=\"font-size:15px;font-weight:bold;\">Henry Arce</div><div style=\"color:#1F4FD8;font-weight:bold;letter-spacing:.04em;font-size:11px;text-transform:uppercase;\">Arce Data Lab · Datos, automatización y web</div><div style=\"color:#4B5563;\">Avenida de Catral, 12, 03349 San Isidro (Alicante), España</div><div style=\"padding-top:4px;\"><a href=\"https://arcedatalab.com/\" style=\"color:#1E2329;text-decoration:none;\">arcedatalab.com</a> · <a href=\"mailto:henry@arcedatalab.com\" style=\"color:#1E2329;text-decoration:none;\">henry@arcedatalab.com</a></div></td></tr></table></td></tr></table></td></tr></table></body></html>",
+     "adjuntos": "",
+     "creado": "<ahora>"
+    },
+    {
+     "id": 5,
+     "app": "captacion",
+     "para": "fabrica@example.test",
+     "asunto": "Hola Bcc: x",
+     "estado": "enviado",
+     "motivo": "",
+     "resend_id": "re_5",
+     "html": "<p>Hola <b>tal</b></p>",
+     "adjuntos": "",
+     "creado": "<ahora>"
+    },
+    {
+     "id": 6,
+     "app": "captacion",
+     "para": "ana@example.test",
+     "asunto": "x",
+     "estado": "enviado",
+     "motivo": "",
+     "resend_id": "re_6",
+     "html": "<!DOCTYPE html><html lang=\"es\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>x</title></head><body style=\"margin:0;padding:0;background:#F4F5F7;font-family:Arial,Helvetica,sans-serif;color:#1E2329;\"><table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" style=\"background:#F4F5F7;\"><tr><td align=\"center\" style=\"padding:24px 12px;\"><table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" style=\"max-width:600px;background:#FFFFFF;border-radius:10px;border:1px solid #E3E6EA;\"><tr><td style=\"padding:28px 32px 8px 32px;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.6;color:#1E2329;\"><p style=\"margin:0 0 14px;font-size:15px;line-height:1.55;\">y</p></td></tr><tr><td style=\"padding:12px 32px 28px 32px;\"><table role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\" style=\"border-top:1px solid #E3E6EA;\"><tr><td valign=\"top\" style=\"padding:16px 14px 0 0;\"><div style=\"width:48px;height:48px;border-radius:10px;background:#0F1B2D;color:#FFFFFF;font-family:Arial,Helvetica,sans-serif;font-weight:bold;font-size:18px;line-height:48px;text-align:center;\">HA</div></td><td valign=\"top\" style=\"padding-top:16px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:1.55;color:#1E2329;\"><div style=\"font-size:15px;font-weight:bold;\">Henry Arce</div><div style=\"color:#1F4FD8;font-weight:bold;letter-spacing:.04em;font-size:11px;text-transform:uppercase;\">Arce Data Lab · Datos, automatización y web</div><div style=\"color:#4B5563;\">Avenida de Catral, 12, 03349 San Isidro (Alicante), España</div><div style=\"padding-top:4px;\"><a href=\"https://arcedatalab.com/\" style=\"color:#1E2329;text-decoration:none;\">arcedatalab.com</a> · <a href=\"mailto:henry@arcedatalab.com\" style=\"color:#1E2329;text-decoration:none;\">henry@arcedatalab.com</a></div></td></tr></table></td></tr></table></td></tr></table></body></html>",
+     "adjuntos": "",
+     "creado": "<ahora>"
+    },
+    {
+     "id": 7,
+     "app": "soporte",
+     "para": "ana@example.test",
+     "asunto": "x",
+     "estado": "fallido",
+     "motivo": "Resend lo ha rechazado (422).",
+     "resend_id": "",
+     "html": "<!DOCTYPE html><html lang=\"es\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>x</title></head><body style=\"margin:0;padding:0;background:#F4F5F7;font-family:Arial,Helvetica,sans-serif;color:#1E2329;\"><table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" style=\"background:#F4F5F7;\"><tr><td align=\"center\" style=\"padding:24px 12px;\"><table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" style=\"max-width:600px;background:#FFFFFF;border-radius:10px;border:1px solid #E3E6EA;\"><tr><td style=\"padding:28px 32px 8px 32px;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.6;color:#1E2329;\"><p style=\"margin:0 0 14px;font-size:15px;line-height:1.55;\">y</p></td></tr><tr><td style=\"padding:12px 32px 28px 32px;\"><table role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\" style=\"border-top:1px solid #E3E6EA;\"><tr><td valign=\"top\" style=\"padding:16px 14px 0 0;\"><div style=\"width:48px;height:48px;border-radius:10px;background:#0F1B2D;color:#FFFFFF;font-family:Arial,Helvetica,sans-serif;font-weight:bold;font-size:18px;line-height:48px;text-align:center;\">HA</div></td><td valign=\"top\" style=\"padding-top:16px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:1.55;color:#1E2329;\"><div style=\"font-size:15px;font-weight:bold;\">Henry Arce</div><div style=\"color:#1F4FD8;font-weight:bold;letter-spacing:.04em;font-size:11px;text-transform:uppercase;\">Arce Data Lab · Datos, automatización y web</div><div style=\"color:#4B5563;\">Avenida de Catral, 12, 03349 San Isidro (Alicante), España</div><div style=\"padding-top:4px;\"><a href=\"https://arcedatalab.com/\" style=\"color:#1E2329;text-decoration:none;\">arcedatalab.com</a> · <a href=\"mailto:henry@arcedatalab.com\" style=\"color:#1E2329;text-decoration:none;\">henry@arcedatalab.com</a></div></td></tr></table></td></tr></table></td></tr></table></body></html>",
+     "adjuntos": "",
+     "creado": "<ahora>"
+    },
+    {
+     "id": 8,
+     "app": "soporte",
+     "para": "ana@example.test",
+     "asunto": "x",
+     "estado": "fallido",
+     "motivo": "No se ha podido conectar con Resend.",
+     "resend_id": "",
+     "html": "<!DOCTYPE html><html lang=\"es\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>x</title></head><body style=\"margin:0;padding:0;background:#F4F5F7;font-family:Arial,Helvetica,sans-serif;color:#1E2329;\"><table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" style=\"background:#F4F5F7;\"><tr><td align=\"center\" style=\"padding:24px 12px;\"><table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" style=\"max-width:600px;background:#FFFFFF;border-radius:10px;border:1px solid #E3E6EA;\"><tr><td style=\"padding:28px 32px 8px 32px;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.6;color:#1E2329;\"><p style=\"margin:0 0 14px;font-size:15px;line-height:1.55;\">y</p></td></tr><tr><td style=\"padding:12px 32px 28px 32px;\"><table role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\" style=\"border-top:1px solid #E3E6EA;\"><tr><td valign=\"top\" style=\"padding:16px 14px 0 0;\"><div style=\"width:48px;height:48px;border-radius:10px;background:#0F1B2D;color:#FFFFFF;font-family:Arial,Helvetica,sans-serif;font-weight:bold;font-size:18px;line-height:48px;text-align:center;\">HA</div></td><td valign=\"top\" style=\"padding-top:16px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:1.55;color:#1E2329;\"><div style=\"font-size:15px;font-weight:bold;\">Henry Arce</div><div style=\"color:#1F4FD8;font-weight:bold;letter-spacing:.04em;font-size:11px;text-transform:uppercase;\">Arce Data Lab · Datos, automatización y web</div><div style=\"color:#4B5563;\">Avenida de Catral, 12, 03349 San Isidro (Alicante), España</div><div style=\"padding-top:4px;\"><a href=\"https://arcedatalab.com/\" style=\"color:#1E2329;text-decoration:none;\">arcedatalab.com</a> · <a href=\"mailto:henry@arcedatalab.com\" style=\"color:#1E2329;text-decoration:none;\">henry@arcedatalab.com</a></div></td></tr></table></td></tr></table></td></tr></table></body></html>",
+     "adjuntos": "",
+     "creado": "<ahora>"
+    },
+    {
+     "id": 9,
+     "app": "mail",
+     "para": "ana@example.test",
+     "asunto": "Prueba",
+     "estado": "enviado",
+     "motivo": "",
+     "resend_id": "re_8",
+     "html": "<!DOCTYPE html><html lang=\"es\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>Prueba</title></head><body style=\"margin:0;padding:0;background:#F4F5F7;font-family:Arial,Helvetica,sans-serif;color:#1E2329;\"><table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" style=\"background:#F4F5F7;\"><tr><td align=\"center\" style=\"padding:24px 12px;\"><table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" style=\"max-width:600px;background:#FFFFFF;border-radius:10px;border:1px solid #E3E6EA;\"><tr><td style=\"padding:28px 32px 8px 32px;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.6;color:#1E2329;\"><h1 style=\"margin:0 0 16px;font-size:22px;line-height:1.3;\">Hola &lt;b&gt; &amp; &quot;tú&quot;</h1><p style=\"margin:0 0 14px;font-size:15px;line-height:1.55;\">Uno <strong>dos</strong> <a href=\"https://example.test/a?b=1&amp;c=2\" style=\"color:#1F4FD8;\">https://example.test/a?b=1&amp;c=2</a>.<br>Otra línea</p><ul style=\"margin:0 0 14px;padding-left:22px;font-size:15px;line-height:1.55;\"><li>a</li><li><strong>b</strong></li></ul><ul style=\"margin:0 0 14px;padding-left:22px;font-size:15px;line-height:1.55;\"><li>c</li></ul></td></tr><tr><td style=\"padding:12px 32px 28px 32px;\"><table role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\" style=\"border-top:1px solid #E3E6EA;\"><tr><td valign=\"top\" style=\"padding:16px 14px 0 0;\"><div style=\"width:48px;height:48px;border-radius:10px;background:#0F1B2D;color:#FFFFFF;font-family:Arial,Helvetica,sans-serif;font-weight:bold;font-size:18px;line-height:48px;text-align:center;\">HA</div></td><td valign=\"top\" style=\"padding-top:16px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:1.55;color:#1E2329;\"><div style=\"font-size:15px;font-weight:bold;\">Henry Arce</div><div style=\"color:#1F4FD8;font-weight:bold;letter-spacing:.04em;font-size:11px;text-transform:uppercase;\">Arce Data Lab · Datos, automatización y web</div><div style=\"color:#4B5563;\">Avenida de Catral, 12, 03349 San Isidro (Alicante), España</div><div style=\"padding-top:4px;\"><a href=\"https://arcedatalab.com/\" style=\"color:#1E2329;text-decoration:none;\">arcedatalab.com</a> · <a href=\"mailto:henry@arcedatalab.com\" style=\"color:#1E2329;text-decoration:none;\">henry@arcedatalab.com</a></div></td></tr></table></td></tr></table></td></tr></table></body></html>",
+     "adjuntos": "",
+     "creado": "<ahora>"
+    }
+   ],
+   "sesion": []
+  }
+ },
+ {
+  "resend": [
+   {
+    "metodo": "POST",
+    "ruta": "/emails",
+    "llave": "Bearer re_prueba",
+    "datos": {
+     "from": "Casa Demo · Soporte <soporte@example.test>",
+     "to": [
+      "ana@example.test",
+      "luz@example.test"
+     ],
+     "subject": "Todo",
+     "html": "<!DOCTYPE html><html lang=\"es\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>Todo</title></head><body style=\"margin:0;padding:0;background:#F4F5F7;font-family:Arial,Helvetica,sans-serif;color:#1E2329;\"><table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" style=\"background:#F4F5F7;\"><tr><td align=\"center\" style=\"padding:24px 12px;\"><table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" style=\"max-width:600px;background:#FFFFFF;border-radius:10px;border:1px solid #E3E6EA;\"><tr><td style=\"padding:28px 32px 8px 32px;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.6;color:#1E2329;\"><h1 style=\"margin:0 0 16px;font-size:22px;line-height:1.3;\">Hola &lt;b&gt; &amp; &quot;tú&quot;</h1><p style=\"margin:0 0 14px;font-size:15px;line-height:1.55;\">Uno <strong>dos</strong> <a href=\"https://example.test/a?b=1&amp;c=2\" style=\"color:#1F4FD8;\">https://example.test/a?b=1&amp;c=2</a>.<br>Otra línea</p><ul style=\"margin:0 0 14px;padding-left:22px;font-size:15px;line-height:1.55;\"><li>a</li><li><strong>b</strong></li></ul><ul style=\"margin:0 0 14px;padding-left:22px;font-size:15px;line-height:1.55;\"><li>c</li></ul><table role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\" style=\"margin:20px 0;\"><tr><td style=\"border-radius:10px;background:#1F4FD8;\"><a href=\"https://example.test/x?a=1&amp;b=2\" style=\"display:inline-block;color:#FFFFFF;text-decoration:none;font-weight:bold;font-size:15px;padding:13px 22px;border-radius:10px;\">Ver</a></td></tr></table><div style=\"margin:0 0 18px;\"><a href=\"https://example.test/v\"><img src=\"https://example.test/d.gif\" alt=\"Ver el vídeo completo\" width=\"512\" style=\"display:block;width:100%;max-width:512px;height:auto;border:0;border-radius:10px;\"></a><div style=\"padding-top:8px;font-size:14px;\"><a href=\"https://example.test/v\" style=\"color:#1F4FD8;font-weight:bold;text-decoration:none;\">&#9654; Ver el vídeo completo</a></div></div><div style=\"margin:0 0 18px;\"><a href=\"https://example.test/v\"><img src=\"https://example.test/d.gif\" alt=\"Mira\" width=\"512\" style=\"display:block;width:100%;max-width:512px;height:auto;border:0;border-radius:10px;\"></a><div style=\"padding-top:8px;font-size:14px;\"><a href=\"https://example.test/v\" style=\"color:#1F4FD8;font-weight:bold;text-decoration:none;\">&#9654; Mira</a></div></div><table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" style=\"margin:0 0 12px;\"><tr><td valign=\"top\" width=\"50%\" style=\"padding:6px;\"><div style=\"background:#F6F8FA;border:1px solid #E3E6EA;border-radius:12px;padding:16px;\"><div style=\"font-size:26px;line-height:1;margin:0 0 10px;\">⚡</div><div style=\"font-weight:bold;font-size:15px;margin:0 0 6px;\">Rápido</div><div style=\"font-size:14px;line-height:1.5;color:#4B5563;\">En <strong>minutos</strong></div></div></td><td valign=\"top\" width=\"50%\" style=\"padding:6px;\"><div style=\"background:#F6F8FA;border:1px solid #E3E6EA;border-radius:12px;padding:16px;\"><div style=\"font-weight:bold;font-size:15px;margin:0 0 6px;\">Seguro</div><div style=\"font-size:14px;line-height:1.5;color:#4B5563;\"></div></div></td></tr><tr><td valign=\"top\" width=\"50%\" style=\"padding:6px;\"><div style=\"background:#F6F8FA;border:1px solid #E3E6EA;border-radius:12px;padding:16px;\"><img src=\"https://example.test/i.png\" width=\"32\" height=\"32\" alt=\"\" style=\"display:block;border:0;margin:0 0 10px;\"><div style=\"font-weight:bold;font-size:15px;margin:0 0 6px;\">Tres</div><div style=\"font-size:14px;line-height:1.5;color:#4B5563;\">x</div></div></td><td width=\"50%\"></td></tr></table><div style=\"margin:0 0 16px;\"><a href=\"https://example.test\"><img src=\"https://example.test/i.png\" alt=\"Foto\" width=\"512\" style=\"display:block;width:100%;max-width:512px;height:auto;border:0;border-radius:10px;\"></a></div><div style=\"margin:0 0 16px;\"><img src=\"http://example.test/i.png\" alt=\"\" width=\"512\" style=\"display:block;width:100%;max-width:512px;height:auto;border:0;border-radius:10px;\"></div><div style=\"font-size:13px;font-weight:bold;letter-spacing:1px;text-transform:uppercase;color:#1F4FD8;margin:6px 0 4px;\">Cobros</div><table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" style=\"font-size:15px;border-top:1px solid #E3E6EA;margin:0 0 18px;\"><tr><td style=\"padding:7px 0;border-bottom:1px solid #E3E6EA;color:#4B5563;\">Pendiente</td><td style=\"padding:7px 0 7px 12px;border-bottom:1px solid #E3E6EA;text-align:right;font-weight:bold;\">1.200,00 €</td></tr><tr><td style=\"padding:7px 0;border-bottom:1px solid #E3E6EA;color:#4B5563;\">Facturas &lt;x&gt;</td><td style=\"padding:7px 0 7px 12px;border-bottom:1px solid #E3E6EA;text-align:right;font-weight:bold;\">3</td></tr></table><table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" style=\"font-size:15px;border-top:1px solid #E3E6EA;margin:0 0 18px;\"><tr><td style=\"padding:7px 0;border-bottom:1px solid #E3E6EA;color:#4B5563;\">a</td><td style=\"padding:7px 0 7px 12px;border-bottom:1px solid #E3E6EA;text-align:right;font-weight:bold;\">b</td></tr></table><p style=\"margin:0 0 14px;font-size:12px;line-height:1.5;color:#4B5563;\">pequeño <strong>x</strong></p><div style=\"height:1px;background:#E3E6EA;margin:20px 0;font-size:1px;line-height:1px;\">&nbsp;</div></td></tr><tr><td style=\"padding:12px 32px 28px 32px;\"><table role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\" style=\"border-top:1px solid #E3E6EA;\"><tr><td valign=\"top\" style=\"padding:16px 14px 0 0;\"><div style=\"width:48px;height:48px;border-radius:10px;background:#0F1B2D;color:#FFFFFF;font-family:Arial,Helvetica,sans-serif;font-weight:bold;font-size:18px;line-height:48px;text-align:center;\">HA</div></td><td valign=\"top\" style=\"padding-top:16px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:1.55;color:#1E2329;\"><div style=\"font-size:15px;font-weight:bold;\">Henry Arce</div><div style=\"color:#1F4FD8;font-weight:bold;letter-spacing:.04em;font-size:11px;text-transform:uppercase;\">Arce Data Lab · Datos, automatización y web</div><div style=\"color:#4B5563;\">Avenida de Catral, 12, 03349 San Isidro (Alicante), España</div><div style=\"padding-top:4px;\"><a href=\"https://arcedatalab.com/\" style=\"color:#1E2329;text-decoration:none;\">arcedatalab.com</a> · <a href=\"mailto:henry@arcedatalab.com\" style=\"color:#1E2329;text-decoration:none;\">henry@arcedatalab.com</a></div></td></tr></table></td></tr></table></td></tr></table></body></html>",
+     "text": "HOLA <B> & \"TÚ\"\n\nUno dos https://example.test/a?b=1&c=2.\nOtra línea\r\n\r\n- a\n- b\n\n• c\n\nVer: https://example.test/x?a=1&b=2\n\nVer el vídeo completo: https://example.test/v\n\nMira: https://example.test/v\n\n- Rápido: En minutos\n- Seguro\n- Tres: x\n\n[Foto] https://example.test\n\nCOBROS\nPendiente: 1.200,00 €\nFacturas <x>: 3\n\na: b\n\npequeño x\n\n---\n\n--\nHenry Arce\nArce Data Lab · Datos, automatización y web\nAvenida de Catral, 12, 03349 San Isidro (Alicante), España\narcedatalab.com · henry@arcedatalab.com",
+     "reply_to": "henry@example.test"
+    }
+   },
+   {
+    "metodo": "POST",
+    "ruta": "/emails",
+    "llave": "Bearer re_prueba",
+    "datos": {
+     "from": "Casa Demo · Soporte <soporte@example.test>",
+     "to": [
+      "ana@example.test",
+      "luz@example.test",
+      "eva@example.test"
+     ],
+     "subject": "x",
+     "html": "<!DOCTYPE html><html lang=\"es\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>x</title></head><body style=\"margin:0;padding:0;background:#F4F5F7;font-family:Arial,Helvetica,sans-serif;color:#1E2329;\"><table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" style=\"background:#F4F5F7;\"><tr><td align=\"center\" style=\"padding:24px 12px;\"><table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" style=\"max-width:600px;background:#FFFFFF;border-radius:10px;border:1px solid #E3E6EA;\"><tr><td style=\"padding:28px 32px 8px 32px;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.6;color:#1E2329;\"><p style=\"margin:0 0 14px;font-size:15px;line-height:1.55;\">y</p><table role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\" style=\"margin:20px 0;\"><tr><td style=\"border-radius:10px;background:#1F4FD8;\"><a href=\"https://example.test\" style=\"display:inline-block;color:#FFFFFF;text-decoration:none;font-weight:bold;font-size:15px;padding:13px 22px;border-radius:10px;\">Abrir</a></td></tr></table></td></tr><tr><td style=\"padding:12px 32px 28px 32px;\"><table role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\" style=\"border-top:1px solid #E3E6EA;\"><tr><td valign=\"top\" style=\"padding:16px 14px 0 0;\"><div style=\"width:48px;height:48px;border-radius:10px;background:#0F1B2D;color:#FFFFFF;font-family:Arial,Helvetica,sans-serif;font-weight:bold;font-size:18px;line-height:48px;text-align:center;\">HA</div></td><td valign=\"top\" style=\"padding-top:16px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:1.55;color:#1E2329;\"><div style=\"font-size:15px;font-weight:bold;\">Henry Arce</div><div style=\"color:#1F4FD8;font-weight:bold;letter-spacing:.04em;font-size:11px;text-transform:uppercase;\">Arce Data Lab · Datos, automatización y web</div><div style=\"color:#4B5563;\">Avenida de Catral, 12, 03349 San Isidro (Alicante), España</div><div style=\"padding-top:4px;\"><a href=\"https://arcedatalab.com/\" style=\"color:#1E2329;text-decoration:none;\">arcedatalab.com</a> · <a href=\"mailto:henry@arcedatalab.com\" style=\"color:#1E2329;text-decoration:none;\">henry@arcedatalab.com</a></div></td></tr></table></td></tr></table></td></tr></table></body></html>",
+     "text": "y\n\nAbrir: https://example.test\n\n--\nHenry Arce\nArce Data Lab · Datos, automatización y web\nAvenida de Catral, 12, 03349 San Isidro (Alicante), España\narcedatalab.com · henry@arcedatalab.com"
+    }
+   },
+   {
+    "metodo": "POST",
+    "ruta": "/emails",
+    "llave": "Bearer re_prueba",
+    "datos": {
+     "from": "Casa Demo · Soporte <soporte@example.test>",
+     "to": [
+      "ana@example.test"
+     ],
+     "subject": "x",
+     "html": "<!DOCTYPE html><html lang=\"es\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>x</title></head><body style=\"margin:0;padding:0;background:#F4F5F7;font-family:Arial,Helvetica,sans-serif;color:#1E2329;\"><table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" style=\"background:#F4F5F7;\"><tr><td align=\"center\" style=\"padding:24px 12px;\"><table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" style=\"max-width:600px;background:#FFFFFF;border-radius:10px;border:1px solid #E3E6EA;\"><tr><td style=\"padding:28px 32px 8px 32px;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.6;color:#1E2329;\"><p style=\"margin:0 0 14px;font-size:15px;line-height:1.55;\">y</p></td></tr><tr><td style=\"padding:12px 32px 28px 32px;\"><table role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\" style=\"border-top:1px solid #E3E6EA;\"><tr><td valign=\"top\" style=\"padding:16px 14px 0 0;\"><div style=\"width:48px;height:48px;border-radius:10px;background:#0F1B2D;color:#FFFFFF;font-family:Arial,Helvetica,sans-serif;font-weight:bold;font-size:18px;line-height:48px;text-align:center;\">HA</div></td><td valign=\"top\" style=\"padding-top:16px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:1.55;color:#1E2329;\"><div style=\"font-size:15px;font-weight:bold;\">Henry Arce</div><div style=\"color:#1F4FD8;font-weight:bold;letter-spacing:.04em;font-size:11px;text-transform:uppercase;\">Arce Data Lab · Datos, automatización y web</div><div style=\"color:#4B5563;\">Avenida de Catral, 12, 03349 San Isidro (Alicante), España</div><div style=\"padding-top:4px;\"><a href=\"https://arcedatalab.com/\" style=\"color:#1E2329;text-decoration:none;\">arcedatalab.com</a> · <a href=\"mailto:henry@arcedatalab.com\" style=\"color:#1E2329;text-decoration:none;\">henry@arcedatalab.com</a></div></td></tr></table></td></tr></table></td></tr></table></body></html>",
+     "text": "y\n\n--\nHenry Arce\nArce Data Lab · Datos, automatización y web\nAvenida de Catral, 12, 03349 San Isidro (Alicante), España\narcedatalab.com · henry@arcedatalab.com",
+     "attachments": [
+      {
+       "filename": "F-2026-0001.pdf",
+       "content": "JVBERi0xLjQgcHJ1ZWJh"
+      },
+      {
+       "filename": "Año nuevo.csv",
+       "content": "JVBERi0xLjQgcHJ1ZWJh"
+      }
+     ]
+    }
+   },
+   {
+    "metodo": "POST",
+    "ruta": "/emails",
+    "llave": "Bearer re_prueba",
+    "datos": {
+     "from": "Casa Demo <avisos@example.test>",
+     "to": [
+      "ana@example.test"
+     ],
+     "subject": "Con el remitente de siempre",
+     "html": "<!DOCTYPE html><html lang=\"es\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>Con el remitente de siempre</title></head><body style=\"margin:0;padding:0;background:#F4F5F7;font-family:Arial,Helvetica,sans-serif;color:#1E2329;\"><table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" style=\"background:#F4F5F7;\"><tr><td align=\"center\" style=\"padding:24px 12px;\"><table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" style=\"max-width:600px;background:#FFFFFF;border-radius:10px;border:1px solid #E3E6EA;\"><tr><td style=\"padding:28px 32px 8px 32px;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.6;color:#1E2329;\"><p style=\"margin:0 0 14px;font-size:15px;line-height:1.55;\">y</p></td></tr><tr><td style=\"padding:12px 32px 28px 32px;\"><table role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\" style=\"border-top:1px solid #E3E6EA;\"><tr><td valign=\"top\" style=\"padding:16px 14px 0 0;\"><div style=\"width:48px;height:48px;border-radius:10px;background:#0F1B2D;color:#FFFFFF;font-family:Arial,Helvetica,sans-serif;font-weight:bold;font-size:18px;line-height:48px;text-align:center;\">HA</div></td><td valign=\"top\" style=\"padding-top:16px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:1.55;color:#1E2329;\"><div style=\"font-size:15px;font-weight:bold;\">Henry Arce</div><div style=\"color:#1F4FD8;font-weight:bold;letter-spacing:.04em;font-size:11px;text-transform:uppercase;\">Arce Data Lab · Datos, automatización y web</div><div style=\"color:#4B5563;\">Avenida de Catral, 12, 03349 San Isidro (Alicante), España</div><div style=\"padding-top:4px;\"><a href=\"https://arcedatalab.com/\" style=\"color:#1E2329;text-decoration:none;\">arcedatalab.com</a> · <a href=\"mailto:henry@arcedatalab.com\" style=\"color:#1E2329;text-decoration:none;\">henry@arcedatalab.com</a></div></td></tr></table></td></tr></table></td></tr></table></body></html>",
+     "text": "y\n\n--\nHenry Arce\nArce Data Lab · Datos, automatización y web\nAvenida de Catral, 12, 03349 San Isidro (Alicante), España\narcedatalab.com · henry@arcedatalab.com"
+    }
+   },
+   {
+    "metodo": "POST",
+    "ruta": "/emails",
+    "llave": "Bearer re_prueba",
+    "datos": {
+     "from": "henry@example.test",
+     "to": [
+      "fabrica@example.test"
+     ],
+     "subject": "Hola Bcc: x",
+     "html": "<p>Hola <b>tal</b></p>",
+     "text": "Hola tal",
+     "reply_to": "henry@example.test"
+    }
+   },
+   {
+    "metodo": "POST",
+    "ruta": "/emails",
+    "llave": "Bearer re_prueba",
+    "datos": {
+     "from": "henry@example.test",
+     "to": [
+      "ana@example.test"
+     ],
+     "subject": "x",
+     "html": "<!DOCTYPE html><html lang=\"es\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>x</title></head><body style=\"margin:0;padding:0;background:#F4F5F7;font-family:Arial,Helvetica,sans-serif;color:#1E2329;\"><table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" style=\"background:#F4F5F7;\"><tr><td align=\"center\" style=\"padding:24px 12px;\"><table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" style=\"max-width:600px;background:#FFFFFF;border-radius:10px;border:1px solid #E3E6EA;\"><tr><td style=\"padding:28px 32px 8px 32px;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.6;color:#1E2329;\"><p style=\"margin:0 0 14px;font-size:15px;line-height:1.55;\">y</p></td></tr><tr><td style=\"padding:12px 32px 28px 32px;\"><table role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\" style=\"border-top:1px solid #E3E6EA;\"><tr><td valign=\"top\" style=\"padding:16px 14px 0 0;\"><div style=\"width:48px;height:48px;border-radius:10px;background:#0F1B2D;color:#FFFFFF;font-family:Arial,Helvetica,sans-serif;font-weight:bold;font-size:18px;line-height:48px;text-align:center;\">HA</div></td><td valign=\"top\" style=\"padding-top:16px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:1.55;color:#1E2329;\"><div style=\"font-size:15px;font-weight:bold;\">Henry Arce</div><div style=\"color:#1F4FD8;font-weight:bold;letter-spacing:.04em;font-size:11px;text-transform:uppercase;\">Arce Data Lab · Datos, automatización y web</div><div style=\"color:#4B5563;\">Avenida de Catral, 12, 03349 San Isidro (Alicante), España</div><div style=\"padding-top:4px;\"><a href=\"https://arcedatalab.com/\" style=\"color:#1E2329;text-decoration:none;\">arcedatalab.com</a> · <a href=\"mailto:henry@arcedatalab.com\" style=\"color:#1E2329;text-decoration:none;\">henry@arcedatalab.com</a></div></td></tr></table></td></tr></table></td></tr></table></body></html>",
+     "text": "y\n\n--\nHenry Arce\nArce Data Lab · Datos, automatización y web\nAvenida de Catral, 12, 03349 San Isidro (Alicante), España\narcedatalab.com · henry@arcedatalab.com"
+    }
+   },
+   {
+    "metodo": "POST",
+    "ruta": "/emails",
+    "llave": "Bearer re_prueba",
+    "datos": {
+     "from": "Casa Demo · Soporte <soporte@example.test>",
+     "to": [
+      "ana@example.test"
+     ],
+     "subject": "x",
+     "html": "<!DOCTYPE html><html lang=\"es\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>x</title></head><body style=\"margin:0;padding:0;background:#F4F5F7;font-family:Arial,Helvetica,sans-serif;color:#1E2329;\"><table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" style=\"background:#F4F5F7;\"><tr><td align=\"center\" style=\"padding:24px 12px;\"><table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" style=\"max-width:600px;background:#FFFFFF;border-radius:10px;border:1px solid #E3E6EA;\"><tr><td style=\"padding:28px 32px 8px 32px;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.6;color:#1E2329;\"><p style=\"margin:0 0 14px;font-size:15px;line-height:1.55;\">y</p></td></tr><tr><td style=\"padding:12px 32px 28px 32px;\"><table role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\" style=\"border-top:1px solid #E3E6EA;\"><tr><td valign=\"top\" style=\"padding:16px 14px 0 0;\"><div style=\"width:48px;height:48px;border-radius:10px;background:#0F1B2D;color:#FFFFFF;font-family:Arial,Helvetica,sans-serif;font-weight:bold;font-size:18px;line-height:48px;text-align:center;\">HA</div></td><td valign=\"top\" style=\"padding-top:16px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:1.55;color:#1E2329;\"><div style=\"font-size:15px;font-weight:bold;\">Henry Arce</div><div style=\"color:#1F4FD8;font-weight:bold;letter-spacing:.04em;font-size:11px;text-transform:uppercase;\">Arce Data Lab · Datos, automatización y web</div><div style=\"color:#4B5563;\">Avenida de Catral, 12, 03349 San Isidro (Alicante), España</div><div style=\"padding-top:4px;\"><a href=\"https://arcedatalab.com/\" style=\"color:#1E2329;text-decoration:none;\">arcedatalab.com</a> · <a href=\"mailto:henry@arcedatalab.com\" style=\"color:#1E2329;text-decoration:none;\">henry@arcedatalab.com</a></div></td></tr></table></td></tr></table></td></tr></table></body></html>",
+     "text": "y\n\n--\nHenry Arce\nArce Data Lab · Datos, automatización y web\nAvenida de Catral, 12, 03349 San Isidro (Alicante), España\narcedatalab.com · henry@arcedatalab.com"
+    }
+   },
+   {
+    "metodo": "POST",
+    "ruta": "/emails",
+    "llave": "Bearer re_prueba",
+    "datos": {
+     "from": "Casa Demo <avisos@example.test>",
+     "to": [
+      "ana@example.test"
+     ],
+     "subject": "Prueba",
+     "html": "<!DOCTYPE html><html lang=\"es\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>Prueba</title></head><body style=\"margin:0;padding:0;background:#F4F5F7;font-family:Arial,Helvetica,sans-serif;color:#1E2329;\"><table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" style=\"background:#F4F5F7;\"><tr><td align=\"center\" style=\"padding:24px 12px;\"><table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" style=\"max-width:600px;background:#FFFFFF;border-radius:10px;border:1px solid #E3E6EA;\"><tr><td style=\"padding:28px 32px 8px 32px;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.6;color:#1E2329;\"><h1 style=\"margin:0 0 16px;font-size:22px;line-height:1.3;\">Hola &lt;b&gt; &amp; &quot;tú&quot;</h1><p style=\"margin:0 0 14px;font-size:15px;line-height:1.55;\">Uno <strong>dos</strong> <a href=\"https://example.test/a?b=1&amp;c=2\" style=\"color:#1F4FD8;\">https://example.test/a?b=1&amp;c=2</a>.<br>Otra línea</p><ul style=\"margin:0 0 14px;padding-left:22px;font-size:15px;line-height:1.55;\"><li>a</li><li><strong>b</strong></li></ul><ul style=\"margin:0 0 14px;padding-left:22px;font-size:15px;line-height:1.55;\"><li>c</li></ul></td></tr><tr><td style=\"padding:12px 32px 28px 32px;\"><table role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\" style=\"border-top:1px solid #E3E6EA;\"><tr><td valign=\"top\" style=\"padding:16px 14px 0 0;\"><div style=\"width:48px;height:48px;border-radius:10px;background:#0F1B2D;color:#FFFFFF;font-family:Arial,Helvetica,sans-serif;font-weight:bold;font-size:18px;line-height:48px;text-align:center;\">HA</div></td><td valign=\"top\" style=\"padding-top:16px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:1.55;color:#1E2329;\"><div style=\"font-size:15px;font-weight:bold;\">Henry Arce</div><div style=\"color:#1F4FD8;font-weight:bold;letter-spacing:.04em;font-size:11px;text-transform:uppercase;\">Arce Data Lab · Datos, automatización y web</div><div style=\"color:#4B5563;\">Avenida de Catral, 12, 03349 San Isidro (Alicante), España</div><div style=\"padding-top:4px;\"><a href=\"https://arcedatalab.com/\" style=\"color:#1E2329;text-decoration:none;\">arcedatalab.com</a> · <a href=\"mailto:henry@arcedatalab.com\" style=\"color:#1E2329;text-decoration:none;\">henry@arcedatalab.com</a></div></td></tr></table></td></tr></table></td></tr></table></body></html>",
+     "text": "HOLA <B> & \"TÚ\"\n\nUno dos https://example.test/a?b=1&c=2.\nOtra línea\r\n\r\n- a\n- b\n\n• c\n\n--\nHenry Arce\nArce Data Lab · Datos, automatización y web\nAvenida de Catral, 12, 03349 San Isidro (Alicante), España\narcedatalab.com · henry@arcedatalab.com"
+    }
+   }
+  ]
+ },
+ {
+  "quien": "sin clave",
+  "pide": "GET /api/admin/yo",
+  "estado": 200,
+  "tipo": "application/json; charset=utf-8",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "usuario": "local",
+   "resendActivo": false,
+   "remitente": "Casa Demo <avisos@example.test>",
+   "dominio": "example.test",
+   "base": "<hermes>"
+  }
+ },
+ {
+  "quien": "sin clave",
+  "pide": "POST /api/enviar",
+  "con": "{\"para\":\"ana@example.test\",\"asunto\":\"x\",\"mensaje\":\"y\"}",
+  "estado": 502,
+  "tipo": "application/json; charset=utf-8",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "error": "Falta RESEND_API_KEY: no se envía nada.",
+   "id": 10
+  }
+ },
+ {
+  "quien": "sin clave",
+  "pide": "POST /api/enviar",
+  "con": "{\"para\":\"ana@example.test\",\"asunto\":\"x\",\"mensaje\":\"y\",\"html\":\"x\",\"texto\":\"x\"}",
+  "estado": 403,
+  "tipo": "application/json; charset=utf-8",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "error": "html: esta llave no puede mandar el correo ya hecho; usa bloques."
+  }
+ },
+ {
+  "quien": "sin clave",
+  "pide": "POST /api/admin/vista",
+  "con": "{\"para\":\"ana@example.test\",\"asunto\":\"x\",\"mensaje\":\"y\"}",
+  "estado": 200,
+  "tipo": "application/json; charset=utf-8",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "asunto": "x",
+   "html": "<!DOCTYPE html><html lang=\"es\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>x</title></head><body style=\"margin:0;padding:0;background:#F4F5F7;font-family:Arial,Helvetica,sans-serif;color:#1E2329;\"><table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" style=\"background:#F4F5F7;\"><tr><td align=\"center\" style=\"padding:24px 12px;\"><table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" style=\"max-width:600px;background:#FFFFFF;border-radius:10px;border:1px solid #E3E6EA;\"><tr><td style=\"padding:28px 32px 8px 32px;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.6;color:#1E2329;\"><p style=\"margin:0 0 14px;font-size:15px;line-height:1.55;\">y</p></td></tr><tr><td style=\"padding:12px 32px 28px 32px;\"><table role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\" style=\"border-top:1px solid #E3E6EA;\"><tr><td valign=\"top\" style=\"padding:16px 14px 0 0;\"><img src=\"https://example.test/l.png\" width=\"48\" height=\"48\" alt=\"\" style=\"display:block;border:0;border-radius:10px;\"></td><td valign=\"top\" style=\"padding-top:16px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:1.55;color:#1E2329;\"><div style=\"font-size:15px;font-weight:bold;\">Taller Demo</div><div style=\"color:#1F4FD8;font-weight:bold;letter-spacing:.04em;font-size:11px;text-transform:uppercase;\">Lema &amp; demo</div><div style=\"color:#4B5563;\">Avenida de Catral, 12, 03349 San Isidro (Alicante), España</div><div style=\"padding-top:4px;\"><a href=\"https://taller.example.test/\" style=\"color:#1E2329;text-decoration:none;\">taller.example.test</a> · <a href=\"mailto:henry@arcedatalab.com\" style=\"color:#1E2329;text-decoration:none;\">henry@arcedatalab.com</a></div></td></tr></table></td></tr></table><div style=\"font-family:Arial,Helvetica,sans-serif;font-size:11px;color:#9AA1AB;padding:14px 12px 0 12px;max-width:600px;\">Pie de la marca</div></td></tr></table></body></html>",
+   "texto": "y\n\n--\nTaller Demo\nLema & demo\nAvenida de Catral, 12, 03349 San Isidro (Alicante), España\nhttps://taller.example.test/ · henry@arcedatalab.com\n\nPie de la marca"
+  }
+ },
+ {
+  "quien": "sin entrar",
+  "pide": "GET /api/admin/yo",
+  "estado": 401,
+  "tipo": "application/json; charset=utf-8",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "error": "Vuelve a entrar."
+  }
+ },
+ {
+  "quien": "sin entrar",
+  "pide": "GET /api/admin/envios",
+  "estado": 401,
+  "tipo": "application/json; charset=utf-8",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "error": "Vuelve a entrar."
+  }
+ },
+ {
+  "quien": "sin entrar",
+  "pide": "GET /api/admin/llaves",
+  "estado": 401,
+  "tipo": "application/json; charset=utf-8",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "error": "Vuelve a entrar."
+  }
+ },
+ {
+  "quien": "sin entrar",
+  "pide": "GET /api/admin/recursos",
+  "estado": 401,
+  "tipo": "application/json; charset=utf-8",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "error": "Vuelve a entrar."
+  }
+ },
+ {
+  "quien": "sin entrar",
+  "pide": "POST /api/admin/probar",
+  "con": "{\"para\":\"ana@example.test\",\"asunto\":\"x\",\"mensaje\":\"y\"}",
+  "estado": 401,
+  "tipo": "application/json; charset=utf-8",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "error": "Vuelve a entrar."
+  }
+ },
+ {
+  "quien": "sin entrar",
+  "pide": "GET /sso?code=x&state=y",
+  "estado": 400,
+  "tipo": "text/html; charset=utf-8",
+  "destino": "",
+  "cookies": [
+   "mail_sso=; Path=/; Expires=<fecha>"
+  ],
+  "datos": "<!DOCTYPE html><html lang=\"es\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>No se ha podido entrar</title><link rel=\"stylesheet\" href=\"css/mail.css\"></head><body><main class=\"aviso\"><h1>No se ha podido entrar</h1><p>La vuelta de Keycloak no es válida o ha caducado.</p><p><a class=\"boton\" href=\"login\">Volver a entrar</a></p></main></body></html>"
+ },
+ {
+  "quien": "it",
+  "pide": "GET /login",
+  "estado": 302,
+  "tipo": "text/plain; charset=utf-8",
+  "destino": "<keycloak>/protocol/openid-connect/auth?client_id=mail&response_type=code&scope=openid&redirect_uri=<hermes>%2Fsso&state=<azar>",
+  "cookies": [
+   "mail_sso=<azar>; Max-Age=600; Path=/; Expires=<fecha>; HttpOnly; SameSite=Lax"
+  ],
+  "datos": "Found. Redirecting to <keycloak>/protocol/openid-connect/auth?client_id=mail&response_type=code&scope=openid&redirect_uri=<hermes>%2Fsso&state=<azar>"
+ },
+ {
+  "quien": "it",
+  "pide": "GET /sso?code=it&state=<azar>",
+  "estado": 400,
+  "tipo": "text/html; charset=utf-8",
+  "destino": "",
+  "cookies": [
+   "mail_sso=; Path=/; Expires=<fecha>"
+  ],
+  "datos": "<!DOCTYPE html><html lang=\"es\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>No se ha podido entrar</title><link rel=\"stylesheet\" href=\"css/mail.css\"></head><body><main class=\"aviso\"><h1>No se ha podido entrar</h1><p>La vuelta de Keycloak no es válida o ha caducado.</p><p><a class=\"boton\" href=\"login\">Volver a entrar</a></p></main></body></html>"
+ },
+ {
+  "quien": "it",
+  "pide": "GET /login",
+  "estado": 302,
+  "tipo": "text/plain; charset=utf-8",
+  "destino": "<keycloak>/protocol/openid-connect/auth?client_id=mail&response_type=code&scope=openid&redirect_uri=<hermes>%2Fsso&state=<azar>",
+  "cookies": [
+   "mail_sso=<azar>; Max-Age=600; Path=/; Expires=<fecha>; HttpOnly; SameSite=Lax"
+  ],
+  "datos": "Found. Redirecting to <keycloak>/protocol/openid-connect/auth?client_id=mail&response_type=code&scope=openid&redirect_uri=<hermes>%2Fsso&state=<azar>"
+ },
+ {
+  "quien": "it",
+  "pide": "GET /sso?code=it&state=<azar>",
+  "estado": 302,
+  "tipo": "text/plain; charset=utf-8",
+  "destino": "/",
+  "cookies": [
+   "mail_sso=; Path=/; Expires=<fecha>",
+   "mail_sesion=<azar>; Max-Age=43200; Path=/; Expires=<fecha>; HttpOnly; SameSite=Lax"
+  ],
+  "datos": "Found. Redirecting to /"
+ },
+ {
+  "quien": "it",
+  "pide": "GET /api/admin/yo",
+  "estado": 200,
+  "tipo": "application/json; charset=utf-8",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "usuario": "it",
+   "resendActivo": true,
+   "remitente": "Casa Demo <avisos@example.test>",
+   "dominio": "example.test",
+   "base": "<hermes>"
+  }
+ },
+ {
+  "quien": "admin",
+  "pide": "GET /login",
+  "estado": 302,
+  "tipo": "text/plain; charset=utf-8",
+  "destino": "<keycloak>/protocol/openid-connect/auth?client_id=mail&response_type=code&scope=openid&redirect_uri=https%3A%2F%2F<hermes sin http>%2Fmail%2Fsso&state=<azar>",
+  "cookies": [
+   "mail_sso=<azar>; Max-Age=600; Path=/mail/; Expires=<fecha>; HttpOnly; Secure; SameSite=Lax"
+  ],
+  "datos": "Found. Redirecting to <keycloak>/protocol/openid-connect/auth?client_id=mail&response_type=code&scope=openid&redirect_uri=https%3A%2F%2F<hermes sin http>%2Fmail%2Fsso&state=<azar>"
+ },
+ {
+  "quien": "admin",
+  "pide": "GET /sso?code=admin&state=<azar>",
+  "estado": 302,
+  "tipo": "text/plain; charset=utf-8",
+  "destino": "/mail/",
+  "cookies": [
+   "mail_sso=; Path=/mail/; Expires=<fecha>",
+   "mail_sesion=<azar>; Max-Age=43200; Path=/mail/; Expires=<fecha>; HttpOnly; Secure; SameSite=Lax"
+  ],
+  "datos": "Found. Redirecting to /mail/"
+ },
+ {
+  "quien": "admin",
+  "pide": "GET /api/admin/yo",
+  "estado": 200,
+  "tipo": "application/json; charset=utf-8",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "usuario": "admin",
+   "resendActivo": true,
+   "remitente": "Casa Demo <avisos@example.test>",
+   "dominio": "example.test",
+   "base": "https://<hermes sin http>/mail"
+  }
+ },
+ {
+  "quien": "admin",
+  "pide": "GET /login",
+  "estado": 302,
+  "tipo": "text/plain; charset=utf-8",
+  "destino": "/mail/",
+  "cookies": [],
+  "datos": "Found. Redirecting to /mail/"
+ },
+ {
+  "quien": "admin",
+  "pide": "POST /api/admin/salir",
+  "con": "{}",
+  "estado": 200,
+  "tipo": "application/json; charset=utf-8",
+  "destino": "",
+  "cookies": [
+   "mail_sesion=; Path=/mail/; Expires=<fecha>"
+  ],
+  "datos": {
+   "salir": "<keycloak>/protocol/openid-connect/logout?client_id=mail&post_logout_redirect_uri=https%3A%2F%2F<hermes sin http>%2Fmail%2F"
+  }
+ },
+ {
+  "quien": "admin",
+  "pide": "GET /api/admin/yo",
+  "estado": 401,
+  "tipo": "application/json; charset=utf-8",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "error": "Vuelve a entrar."
+  }
+ },
+ {
+  "quien": "raso",
+  "pide": "GET /login",
+  "estado": 302,
+  "tipo": "text/plain; charset=utf-8",
+  "destino": "<keycloak>/protocol/openid-connect/auth?client_id=mail&response_type=code&scope=openid&redirect_uri=https%3A%2F%2F<hermes sin http>%2Fmail%2Fsso&state=<azar>",
+  "cookies": [
+   "mail_sso=<azar>; Max-Age=600; Path=/mail/; Expires=<fecha>; HttpOnly; Secure; SameSite=Lax"
+  ],
+  "datos": "Found. Redirecting to <keycloak>/protocol/openid-connect/auth?client_id=mail&response_type=code&scope=openid&redirect_uri=https%3A%2F%2F<hermes sin http>%2Fmail%2Fsso&state=<azar>"
+ },
+ {
+  "quien": "raso",
+  "pide": "GET /sso?code=raso&state=<azar>",
+  "estado": 403,
+  "tipo": "text/html; charset=utf-8",
+  "destino": "",
+  "cookies": [
+   "mail_sso=; Path=/mail/; Expires=<fecha>"
+  ],
+  "datos": "<!DOCTYPE html><html lang=\"es\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>Sin acceso</title><link rel=\"stylesheet\" href=\"css/mail.css\"></head><body><main class=\"aviso\"><h1>Sin acceso</h1><p>raso no administra el correo.</p><p><a class=\"boton\" href=\"<keycloak>/protocol/openid-connect/logout?client_id=mail&amp;post_logout_redirect_uri=https%3A%2F%2F<hermes sin http>%2Fmail%2F\">Entrar con otro usuario</a></p></main></body></html>"
+ },
+ {
+  "quien": "raso",
+  "pide": "GET /api/admin/yo",
+  "estado": 401,
+  "tipo": "application/json; charset=utf-8",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "error": "Vuelve a entrar."
+  }
+ },
+ {
+  "quien": "dev",
+  "pide": "GET /login",
+  "estado": 302,
+  "tipo": "text/plain; charset=utf-8",
+  "destino": "<keycloak>/protocol/openid-connect/auth?client_id=mail&response_type=code&scope=openid&redirect_uri=https%3A%2F%2F<hermes sin http>%2Fmail%2Fsso&state=<azar>",
+  "cookies": [
+   "mail_sso=<azar>; Max-Age=600; Path=/mail/; Expires=<fecha>; HttpOnly; Secure; SameSite=Lax"
+  ],
+  "datos": "Found. Redirecting to <keycloak>/protocol/openid-connect/auth?client_id=mail&response_type=code&scope=openid&redirect_uri=https%3A%2F%2F<hermes sin http>%2Fmail%2Fsso&state=<azar>"
+ },
+ {
+  "quien": "dev",
+  "pide": "GET /sso?code=dev&state=<azar>",
+  "estado": 403,
+  "tipo": "text/html; charset=utf-8",
+  "destino": "",
+  "cookies": [
+   "mail_sso=; Path=/mail/; Expires=<fecha>"
+  ],
+  "datos": "<!DOCTYPE html><html lang=\"es\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>Sin acceso</title><link rel=\"stylesheet\" href=\"css/mail.css\"></head><body><main class=\"aviso\"><h1>Sin acceso</h1><p>dev no administra el correo.</p><p><a class=\"boton\" href=\"<keycloak>/protocol/openid-connect/logout?client_id=mail&amp;post_logout_redirect_uri=https%3A%2F%2F<hermes sin http>%2Fmail%2F\">Entrar con otro usuario</a></p></main></body></html>"
+ },
+ {
+  "quien": "dev",
+  "pide": "GET /api/admin/yo",
+  "estado": 401,
+  "tipo": "application/json; charset=utf-8",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "error": "Vuelve a entrar."
+  }
+ },
+ {
+  "quien": "malo",
+  "pide": "GET /login",
+  "estado": 302,
+  "tipo": "text/plain; charset=utf-8",
+  "destino": "<keycloak>/protocol/openid-connect/auth?client_id=mail&response_type=code&scope=openid&redirect_uri=https%3A%2F%2F<hermes sin http>%2Fmail%2Fsso&state=<azar>",
+  "cookies": [
+   "mail_sso=<azar>; Max-Age=600; Path=/mail/; Expires=<fecha>; HttpOnly; Secure; SameSite=Lax"
+  ],
+  "datos": "Found. Redirecting to <keycloak>/protocol/openid-connect/auth?client_id=mail&response_type=code&scope=openid&redirect_uri=https%3A%2F%2F<hermes sin http>%2Fmail%2Fsso&state=<azar>"
+ },
+ {
+  "quien": "malo",
+  "pide": "GET /sso?code=malo&state=<azar>",
+  "estado": 502,
+  "tipo": "text/html; charset=utf-8",
+  "destino": "",
+  "cookies": [
+   "mail_sso=; Path=/mail/; Expires=<fecha>"
+  ],
+  "datos": "<!DOCTYPE html><html lang=\"es\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>No se ha podido entrar</title><link rel=\"stylesheet\" href=\"css/mail.css\"></head><body><main class=\"aviso\"><h1>No se ha podido entrar</h1><p>Keycloak no ha confirmado la entrada.</p><p><a class=\"boton\" href=\"login\">Volver a entrar</a></p></main></body></html>"
+ },
+ {
+  "quien": "malo",
+  "pide": "GET /api/admin/yo",
+  "estado": 401,
+  "tipo": "application/json; charset=utf-8",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "error": "Vuelve a entrar."
+  }
+ },
+ {
+  "quien": "nadie",
+  "pide": "GET /login",
+  "estado": 302,
+  "tipo": "text/plain; charset=utf-8",
+  "destino": "<keycloak>/protocol/openid-connect/auth?client_id=mail&response_type=code&scope=openid&redirect_uri=https%3A%2F%2F<hermes sin http>%2Fmail%2Fsso&state=<azar>",
+  "cookies": [
+   "mail_sso=<azar>; Max-Age=600; Path=/mail/; Expires=<fecha>; HttpOnly; Secure; SameSite=Lax"
+  ],
+  "datos": "Found. Redirecting to <keycloak>/protocol/openid-connect/auth?client_id=mail&response_type=code&scope=openid&redirect_uri=https%3A%2F%2F<hermes sin http>%2Fmail%2Fsso&state=<azar>"
+ },
+ {
+  "quien": "nadie",
+  "pide": "GET /sso?code=nadie&state=<azar>",
+  "estado": 502,
+  "tipo": "text/html; charset=utf-8",
+  "destino": "",
+  "cookies": [
+   "mail_sso=; Path=/mail/; Expires=<fecha>"
+  ],
+  "datos": "<!DOCTYPE html><html lang=\"es\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>No se ha podido entrar</title><link rel=\"stylesheet\" href=\"css/mail.css\"></head><body><main class=\"aviso\"><h1>No se ha podido entrar</h1><p>Keycloak no ha confirmado la entrada.</p><p><a class=\"boton\" href=\"login\">Volver a entrar</a></p></main></body></html>"
+ },
+ {
+  "quien": "nadie",
+  "pide": "GET /api/admin/yo",
+  "estado": 401,
+  "tipo": "application/json; charset=utf-8",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "error": "Vuelve a entrar."
+  }
+ },
+ {
+  "quien": "sindri",
+  "pide": "POST /api/enviar",
+  "con": "{\"para\":\"ana@example.test\",\"asunto\":\"x\",\"mensaje\":\"y\"}",
+  "estado": 200,
+  "tipo": "application/json; charset=utf-8",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "id": 11,
+   "enviado": true,
+   "adjuntos": 0
+  }
+ },
+ {
+  "guardado": {
+   "llave": [
+    {
+     "id": 1,
+     "app": "soporte",
+     "remitente": "Casa Demo · Soporte <soporte@example.test>",
+     "creada": "<ahora>",
+     "usada": "<ahora>",
+     "revocada": "<ahora>",
+     "hash": 64
+    },
+    {
+     "id": 2,
+     "app": "sindri",
+     "remitente": "",
+     "creada": "<ahora>",
+     "usada": "<ahora>",
+     "revocada": null,
+     "hash": 64
+    },
+    {
+     "id": 3,
+     "app": "captacion",
+     "remitente": "henry@example.test",
+     "creada": "<ahora>",
+     "usada": "<ahora>",
+     "revocada": null,
+     "hash": 64
+    },
+    {
+     "id": 4,
+     "app": "tareas",
+     "remitente": "",
+     "creada": "<ahora>",
+     "usada": "<ahora>",
+     "revocada": null,
+     "hash": 64
+    }
+   ],
+   "envio": [
+    {
+     "id": 1,
+     "app": "soporte",
+     "para": "ana@example.test, luz@example.test",
+     "asunto": "Todo",
+     "estado": "enviado",
+     "motivo": "",
+     "resend_id": "re_1",
+     "html": "<!DOCTYPE html><html lang=\"es\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>Todo</title></head><body style=\"margin:0;padding:0;background:#F4F5F7;font-family:Arial,Helvetica,sans-serif;color:#1E2329;\"><table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" style=\"background:#F4F5F7;\"><tr><td align=\"center\" style=\"padding:24px 12px;\"><table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" style=\"max-width:600px;background:#FFFFFF;border-radius:10px;border:1px solid #E3E6EA;\"><tr><td style=\"padding:28px 32px 8px 32px;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.6;color:#1E2329;\"><h1 style=\"margin:0 0 16px;font-size:22px;line-height:1.3;\">Hola &lt;b&gt; &amp; &quot;tú&quot;</h1><p style=\"margin:0 0 14px;font-size:15px;line-height:1.55;\">Uno <strong>dos</strong> <a href=\"https://example.test/a?b=1&amp;c=2\" style=\"color:#1F4FD8;\">https://example.test/a?b=1&amp;c=2</a>.<br>Otra línea</p><ul style=\"margin:0 0 14px;padding-left:22px;font-size:15px;line-height:1.55;\"><li>a</li><li><strong>b</strong></li></ul><ul style=\"margin:0 0 14px;padding-left:22px;font-size:15px;line-height:1.55;\"><li>c</li></ul><table role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\" style=\"margin:20px 0;\"><tr><td style=\"border-radius:10px;background:#1F4FD8;\"><a href=\"https://example.test/x?a=1&amp;b=2\" style=\"display:inline-block;color:#FFFFFF;text-decoration:none;font-weight:bold;font-size:15px;padding:13px 22px;border-radius:10px;\">Ver</a></td></tr></table><div style=\"margin:0 0 18px;\"><a href=\"https://example.test/v\"><img src=\"https://example.test/d.gif\" alt=\"Ver el vídeo completo\" width=\"512\" style=\"display:block;width:100%;max-width:512px;height:auto;border:0;border-radius:10px;\"></a><div style=\"padding-top:8px;font-size:14px;\"><a href=\"https://example.test/v\" style=\"color:#1F4FD8;font-weight:bold;text-decoration:none;\">&#9654; Ver el vídeo completo</a></div></div><div style=\"margin:0 0 18px;\"><a href=\"https://example.test/v\"><img src=\"https://example.test/d.gif\" alt=\"Mira\" width=\"512\" style=\"display:block;width:100%;max-width:512px;height:auto;border:0;border-radius:10px;\"></a><div style=\"padding-top:8px;font-size:14px;\"><a href=\"https://example.test/v\" style=\"color:#1F4FD8;font-weight:bold;text-decoration:none;\">&#9654; Mira</a></div></div><table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" style=\"margin:0 0 12px;\"><tr><td valign=\"top\" width=\"50%\" style=\"padding:6px;\"><div style=\"background:#F6F8FA;border:1px solid #E3E6EA;border-radius:12px;padding:16px;\"><div style=\"font-size:26px;line-height:1;margin:0 0 10px;\">⚡</div><div style=\"font-weight:bold;font-size:15px;margin:0 0 6px;\">Rápido</div><div style=\"font-size:14px;line-height:1.5;color:#4B5563;\">En <strong>minutos</strong></div></div></td><td valign=\"top\" width=\"50%\" style=\"padding:6px;\"><div style=\"background:#F6F8FA;border:1px solid #E3E6EA;border-radius:12px;padding:16px;\"><div style=\"font-weight:bold;font-size:15px;margin:0 0 6px;\">Seguro</div><div style=\"font-size:14px;line-height:1.5;color:#4B5563;\"></div></div></td></tr><tr><td valign=\"top\" width=\"50%\" style=\"padding:6px;\"><div style=\"background:#F6F8FA;border:1px solid #E3E6EA;border-radius:12px;padding:16px;\"><img src=\"https://example.test/i.png\" width=\"32\" height=\"32\" alt=\"\" style=\"display:block;border:0;margin:0 0 10px;\"><div style=\"font-weight:bold;font-size:15px;margin:0 0 6px;\">Tres</div><div style=\"font-size:14px;line-height:1.5;color:#4B5563;\">x</div></div></td><td width=\"50%\"></td></tr></table><div style=\"margin:0 0 16px;\"><a href=\"https://example.test\"><img src=\"https://example.test/i.png\" alt=\"Foto\" width=\"512\" style=\"display:block;width:100%;max-width:512px;height:auto;border:0;border-radius:10px;\"></a></div><div style=\"margin:0 0 16px;\"><img src=\"http://example.test/i.png\" alt=\"\" width=\"512\" style=\"display:block;width:100%;max-width:512px;height:auto;border:0;border-radius:10px;\"></div><div style=\"font-size:13px;font-weight:bold;letter-spacing:1px;text-transform:uppercase;color:#1F4FD8;margin:6px 0 4px;\">Cobros</div><table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" style=\"font-size:15px;border-top:1px solid #E3E6EA;margin:0 0 18px;\"><tr><td style=\"padding:7px 0;border-bottom:1px solid #E3E6EA;color:#4B5563;\">Pendiente</td><td style=\"padding:7px 0 7px 12px;border-bottom:1px solid #E3E6EA;text-align:right;font-weight:bold;\">1.200,00 €</td></tr><tr><td style=\"padding:7px 0;border-bottom:1px solid #E3E6EA;color:#4B5563;\">Facturas &lt;x&gt;</td><td style=\"padding:7px 0 7px 12px;border-bottom:1px solid #E3E6EA;text-align:right;font-weight:bold;\">3</td></tr></table><table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" style=\"font-size:15px;border-top:1px solid #E3E6EA;margin:0 0 18px;\"><tr><td style=\"padding:7px 0;border-bottom:1px solid #E3E6EA;color:#4B5563;\">a</td><td style=\"padding:7px 0 7px 12px;border-bottom:1px solid #E3E6EA;text-align:right;font-weight:bold;\">b</td></tr></table><p style=\"margin:0 0 14px;font-size:12px;line-height:1.5;color:#4B5563;\">pequeño <strong>x</strong></p><div style=\"height:1px;background:#E3E6EA;margin:20px 0;font-size:1px;line-height:1px;\">&nbsp;</div></td></tr><tr><td style=\"padding:12px 32px 28px 32px;\"><table role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\" style=\"border-top:1px solid #E3E6EA;\"><tr><td valign=\"top\" style=\"padding:16px 14px 0 0;\"><div style=\"width:48px;height:48px;border-radius:10px;background:#0F1B2D;color:#FFFFFF;font-family:Arial,Helvetica,sans-serif;font-weight:bold;font-size:18px;line-height:48px;text-align:center;\">HA</div></td><td valign=\"top\" style=\"padding-top:16px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:1.55;color:#1E2329;\"><div style=\"font-size:15px;font-weight:bold;\">Henry Arce</div><div style=\"color:#1F4FD8;font-weight:bold;letter-spacing:.04em;font-size:11px;text-transform:uppercase;\">Arce Data Lab · Datos, automatización y web</div><div style=\"color:#4B5563;\">Avenida de Catral, 12, 03349 San Isidro (Alicante), España</div><div style=\"padding-top:4px;\"><a href=\"https://arcedatalab.com/\" style=\"color:#1E2329;text-decoration:none;\">arcedatalab.com</a> · <a href=\"mailto:henry@arcedatalab.com\" style=\"color:#1E2329;text-decoration:none;\">henry@arcedatalab.com</a></div></td></tr></table></td></tr></table></td></tr></table></body></html>",
+     "adjuntos": "",
+     "creado": "<ahora>"
+    },
+    {
+     "id": 2,
+     "app": "soporte",
+     "para": "ana@example.test, luz@example.test, eva@example.test",
+     "asunto": "x",
+     "estado": "enviado",
+     "motivo": "",
+     "resend_id": "re_2",
+     "html": "<!DOCTYPE html><html lang=\"es\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>x</title></head><body style=\"margin:0;padding:0;background:#F4F5F7;font-family:Arial,Helvetica,sans-serif;color:#1E2329;\"><table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" style=\"background:#F4F5F7;\"><tr><td align=\"center\" style=\"padding:24px 12px;\"><table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" style=\"max-width:600px;background:#FFFFFF;border-radius:10px;border:1px solid #E3E6EA;\"><tr><td style=\"padding:28px 32px 8px 32px;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.6;color:#1E2329;\"><p style=\"margin:0 0 14px;font-size:15px;line-height:1.55;\">y</p><table role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\" style=\"margin:20px 0;\"><tr><td style=\"border-radius:10px;background:#1F4FD8;\"><a href=\"https://example.test\" style=\"display:inline-block;color:#FFFFFF;text-decoration:none;font-weight:bold;font-size:15px;padding:13px 22px;border-radius:10px;\">Abrir</a></td></tr></table></td></tr><tr><td style=\"padding:12px 32px 28px 32px;\"><table role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\" style=\"border-top:1px solid #E3E6EA;\"><tr><td valign=\"top\" style=\"padding:16px 14px 0 0;\"><div style=\"width:48px;height:48px;border-radius:10px;background:#0F1B2D;color:#FFFFFF;font-family:Arial,Helvetica,sans-serif;font-weight:bold;font-size:18px;line-height:48px;text-align:center;\">HA</div></td><td valign=\"top\" style=\"padding-top:16px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:1.55;color:#1E2329;\"><div style=\"font-size:15px;font-weight:bold;\">Henry Arce</div><div style=\"color:#1F4FD8;font-weight:bold;letter-spacing:.04em;font-size:11px;text-transform:uppercase;\">Arce Data Lab · Datos, automatización y web</div><div style=\"color:#4B5563;\">Avenida de Catral, 12, 03349 San Isidro (Alicante), España</div><div style=\"padding-top:4px;\"><a href=\"https://arcedatalab.com/\" style=\"color:#1E2329;text-decoration:none;\">arcedatalab.com</a> · <a href=\"mailto:henry@arcedatalab.com\" style=\"color:#1E2329;text-decoration:none;\">henry@arcedatalab.com</a></div></td></tr></table></td></tr></table></td></tr></table></body></html>",
+     "adjuntos": "",
+     "creado": "<ahora>"
+    },
+    {
+     "id": 3,
+     "app": "soporte",
+     "para": "ana@example.test",
+     "asunto": "x",
+     "estado": "enviado",
+     "motivo": "",
+     "resend_id": "re_3",
+     "html": "<!DOCTYPE html><html lang=\"es\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>x</title></head><body style=\"margin:0;padding:0;background:#F4F5F7;font-family:Arial,Helvetica,sans-serif;color:#1E2329;\"><table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" style=\"background:#F4F5F7;\"><tr><td align=\"center\" style=\"padding:24px 12px;\"><table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" style=\"max-width:600px;background:#FFFFFF;border-radius:10px;border:1px solid #E3E6EA;\"><tr><td style=\"padding:28px 32px 8px 32px;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.6;color:#1E2329;\"><p style=\"margin:0 0 14px;font-size:15px;line-height:1.55;\">y</p></td></tr><tr><td style=\"padding:12px 32px 28px 32px;\"><table role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\" style=\"border-top:1px solid #E3E6EA;\"><tr><td valign=\"top\" style=\"padding:16px 14px 0 0;\"><div style=\"width:48px;height:48px;border-radius:10px;background:#0F1B2D;color:#FFFFFF;font-family:Arial,Helvetica,sans-serif;font-weight:bold;font-size:18px;line-height:48px;text-align:center;\">HA</div></td><td valign=\"top\" style=\"padding-top:16px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:1.55;color:#1E2329;\"><div style=\"font-size:15px;font-weight:bold;\">Henry Arce</div><div style=\"color:#1F4FD8;font-weight:bold;letter-spacing:.04em;font-size:11px;text-transform:uppercase;\">Arce Data Lab · Datos, automatización y web</div><div style=\"color:#4B5563;\">Avenida de Catral, 12, 03349 San Isidro (Alicante), España</div><div style=\"padding-top:4px;\"><a href=\"https://arcedatalab.com/\" style=\"color:#1E2329;text-decoration:none;\">arcedatalab.com</a> · <a href=\"mailto:henry@arcedatalab.com\" style=\"color:#1E2329;text-decoration:none;\">henry@arcedatalab.com</a></div></td></tr></table></td></tr></table></td></tr></table></body></html>",
+     "adjuntos": "F-2026-0001.pdf, Año nuevo.csv",
+     "creado": "<ahora>"
+    },
+    {
+     "id": 4,
+     "app": "sindri",
+     "para": "ana@example.test",
+     "asunto": "Con el remitente de siempre",
+     "estado": "enviado",
+     "motivo": "",
+     "resend_id": "re_4",
+     "html": "<!DOCTYPE html><html lang=\"es\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>Con el remitente de siempre</title></head><body style=\"margin:0;padding:0;background:#F4F5F7;font-family:Arial,Helvetica,sans-serif;color:#1E2329;\"><table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" style=\"background:#F4F5F7;\"><tr><td align=\"center\" style=\"padding:24px 12px;\"><table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" style=\"max-width:600px;background:#FFFFFF;border-radius:10px;border:1px solid #E3E6EA;\"><tr><td style=\"padding:28px 32px 8px 32px;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.6;color:#1E2329;\"><p style=\"margin:0 0 14px;font-size:15px;line-height:1.55;\">y</p></td></tr><tr><td style=\"padding:12px 32px 28px 32px;\"><table role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\" style=\"border-top:1px solid #E3E6EA;\"><tr><td valign=\"top\" style=\"padding:16px 14px 0 0;\"><div style=\"width:48px;height:48px;border-radius:10px;background:#0F1B2D;color:#FFFFFF;font-family:Arial,Helvetica,sans-serif;font-weight:bold;font-size:18px;line-height:48px;text-align:center;\">HA</div></td><td valign=\"top\" style=\"padding-top:16px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:1.55;color:#1E2329;\"><div style=\"font-size:15px;font-weight:bold;\">Henry Arce</div><div style=\"color:#1F4FD8;font-weight:bold;letter-spacing:.04em;font-size:11px;text-transform:uppercase;\">Arce Data Lab · Datos, automatización y web</div><div style=\"color:#4B5563;\">Avenida de Catral, 12, 03349 San Isidro (Alicante), España</div><div style=\"padding-top:4px;\"><a href=\"https://arcedatalab.com/\" style=\"color:#1E2329;text-decoration:none;\">arcedatalab.com</a> · <a href=\"mailto:henry@arcedatalab.com\" style=\"color:#1E2329;text-decoration:none;\">henry@arcedatalab.com</a></div></td></tr></table></td></tr></table></td></tr></table></body></html>",
+     "adjuntos": "",
+     "creado": "<ahora>"
+    },
+    {
+     "id": 5,
+     "app": "captacion",
+     "para": "fabrica@example.test",
+     "asunto": "Hola Bcc: x",
+     "estado": "enviado",
+     "motivo": "",
+     "resend_id": "re_5",
+     "html": "<p>Hola <b>tal</b></p>",
+     "adjuntos": "",
+     "creado": "<ahora>"
+    },
+    {
+     "id": 6,
+     "app": "captacion",
+     "para": "ana@example.test",
+     "asunto": "x",
+     "estado": "enviado",
+     "motivo": "",
+     "resend_id": "re_6",
+     "html": "<!DOCTYPE html><html lang=\"es\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>x</title></head><body style=\"margin:0;padding:0;background:#F4F5F7;font-family:Arial,Helvetica,sans-serif;color:#1E2329;\"><table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" style=\"background:#F4F5F7;\"><tr><td align=\"center\" style=\"padding:24px 12px;\"><table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" style=\"max-width:600px;background:#FFFFFF;border-radius:10px;border:1px solid #E3E6EA;\"><tr><td style=\"padding:28px 32px 8px 32px;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.6;color:#1E2329;\"><p style=\"margin:0 0 14px;font-size:15px;line-height:1.55;\">y</p></td></tr><tr><td style=\"padding:12px 32px 28px 32px;\"><table role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\" style=\"border-top:1px solid #E3E6EA;\"><tr><td valign=\"top\" style=\"padding:16px 14px 0 0;\"><div style=\"width:48px;height:48px;border-radius:10px;background:#0F1B2D;color:#FFFFFF;font-family:Arial,Helvetica,sans-serif;font-weight:bold;font-size:18px;line-height:48px;text-align:center;\">HA</div></td><td valign=\"top\" style=\"padding-top:16px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:1.55;color:#1E2329;\"><div style=\"font-size:15px;font-weight:bold;\">Henry Arce</div><div style=\"color:#1F4FD8;font-weight:bold;letter-spacing:.04em;font-size:11px;text-transform:uppercase;\">Arce Data Lab · Datos, automatización y web</div><div style=\"color:#4B5563;\">Avenida de Catral, 12, 03349 San Isidro (Alicante), España</div><div style=\"padding-top:4px;\"><a href=\"https://arcedatalab.com/\" style=\"color:#1E2329;text-decoration:none;\">arcedatalab.com</a> · <a href=\"mailto:henry@arcedatalab.com\" style=\"color:#1E2329;text-decoration:none;\">henry@arcedatalab.com</a></div></td></tr></table></td></tr></table></td></tr></table></body></html>",
+     "adjuntos": "",
+     "creado": "<ahora>"
+    },
+    {
+     "id": 7,
+     "app": "soporte",
+     "para": "ana@example.test",
+     "asunto": "x",
+     "estado": "fallido",
+     "motivo": "Resend lo ha rechazado (422).",
+     "resend_id": "",
+     "html": "<!DOCTYPE html><html lang=\"es\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>x</title></head><body style=\"margin:0;padding:0;background:#F4F5F7;font-family:Arial,Helvetica,sans-serif;color:#1E2329;\"><table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" style=\"background:#F4F5F7;\"><tr><td align=\"center\" style=\"padding:24px 12px;\"><table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" style=\"max-width:600px;background:#FFFFFF;border-radius:10px;border:1px solid #E3E6EA;\"><tr><td style=\"padding:28px 32px 8px 32px;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.6;color:#1E2329;\"><p style=\"margin:0 0 14px;font-size:15px;line-height:1.55;\">y</p></td></tr><tr><td style=\"padding:12px 32px 28px 32px;\"><table role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\" style=\"border-top:1px solid #E3E6EA;\"><tr><td valign=\"top\" style=\"padding:16px 14px 0 0;\"><div style=\"width:48px;height:48px;border-radius:10px;background:#0F1B2D;color:#FFFFFF;font-family:Arial,Helvetica,sans-serif;font-weight:bold;font-size:18px;line-height:48px;text-align:center;\">HA</div></td><td valign=\"top\" style=\"padding-top:16px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:1.55;color:#1E2329;\"><div style=\"font-size:15px;font-weight:bold;\">Henry Arce</div><div style=\"color:#1F4FD8;font-weight:bold;letter-spacing:.04em;font-size:11px;text-transform:uppercase;\">Arce Data Lab · Datos, automatización y web</div><div style=\"color:#4B5563;\">Avenida de Catral, 12, 03349 San Isidro (Alicante), España</div><div style=\"padding-top:4px;\"><a href=\"https://arcedatalab.com/\" style=\"color:#1E2329;text-decoration:none;\">arcedatalab.com</a> · <a href=\"mailto:henry@arcedatalab.com\" style=\"color:#1E2329;text-decoration:none;\">henry@arcedatalab.com</a></div></td></tr></table></td></tr></table></td></tr></table></body></html>",
+     "adjuntos": "",
+     "creado": "<ahora>"
+    },
+    {
+     "id": 8,
+     "app": "soporte",
+     "para": "ana@example.test",
+     "asunto": "x",
+     "estado": "fallido",
+     "motivo": "No se ha podido conectar con Resend.",
+     "resend_id": "",
+     "html": "<!DOCTYPE html><html lang=\"es\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>x</title></head><body style=\"margin:0;padding:0;background:#F4F5F7;font-family:Arial,Helvetica,sans-serif;color:#1E2329;\"><table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" style=\"background:#F4F5F7;\"><tr><td align=\"center\" style=\"padding:24px 12px;\"><table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" style=\"max-width:600px;background:#FFFFFF;border-radius:10px;border:1px solid #E3E6EA;\"><tr><td style=\"padding:28px 32px 8px 32px;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.6;color:#1E2329;\"><p style=\"margin:0 0 14px;font-size:15px;line-height:1.55;\">y</p></td></tr><tr><td style=\"padding:12px 32px 28px 32px;\"><table role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\" style=\"border-top:1px solid #E3E6EA;\"><tr><td valign=\"top\" style=\"padding:16px 14px 0 0;\"><div style=\"width:48px;height:48px;border-radius:10px;background:#0F1B2D;color:#FFFFFF;font-family:Arial,Helvetica,sans-serif;font-weight:bold;font-size:18px;line-height:48px;text-align:center;\">HA</div></td><td valign=\"top\" style=\"padding-top:16px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:1.55;color:#1E2329;\"><div style=\"font-size:15px;font-weight:bold;\">Henry Arce</div><div style=\"color:#1F4FD8;font-weight:bold;letter-spacing:.04em;font-size:11px;text-transform:uppercase;\">Arce Data Lab · Datos, automatización y web</div><div style=\"color:#4B5563;\">Avenida de Catral, 12, 03349 San Isidro (Alicante), España</div><div style=\"padding-top:4px;\"><a href=\"https://arcedatalab.com/\" style=\"color:#1E2329;text-decoration:none;\">arcedatalab.com</a> · <a href=\"mailto:henry@arcedatalab.com\" style=\"color:#1E2329;text-decoration:none;\">henry@arcedatalab.com</a></div></td></tr></table></td></tr></table></td></tr></table></body></html>",
+     "adjuntos": "",
+     "creado": "<ahora>"
+    },
+    {
+     "id": 9,
+     "app": "mail",
+     "para": "ana@example.test",
+     "asunto": "Prueba",
+     "estado": "enviado",
+     "motivo": "",
+     "resend_id": "re_8",
+     "html": "<!DOCTYPE html><html lang=\"es\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>Prueba</title></head><body style=\"margin:0;padding:0;background:#F4F5F7;font-family:Arial,Helvetica,sans-serif;color:#1E2329;\"><table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" style=\"background:#F4F5F7;\"><tr><td align=\"center\" style=\"padding:24px 12px;\"><table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" style=\"max-width:600px;background:#FFFFFF;border-radius:10px;border:1px solid #E3E6EA;\"><tr><td style=\"padding:28px 32px 8px 32px;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.6;color:#1E2329;\"><h1 style=\"margin:0 0 16px;font-size:22px;line-height:1.3;\">Hola &lt;b&gt; &amp; &quot;tú&quot;</h1><p style=\"margin:0 0 14px;font-size:15px;line-height:1.55;\">Uno <strong>dos</strong> <a href=\"https://example.test/a?b=1&amp;c=2\" style=\"color:#1F4FD8;\">https://example.test/a?b=1&amp;c=2</a>.<br>Otra línea</p><ul style=\"margin:0 0 14px;padding-left:22px;font-size:15px;line-height:1.55;\"><li>a</li><li><strong>b</strong></li></ul><ul style=\"margin:0 0 14px;padding-left:22px;font-size:15px;line-height:1.55;\"><li>c</li></ul></td></tr><tr><td style=\"padding:12px 32px 28px 32px;\"><table role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\" style=\"border-top:1px solid #E3E6EA;\"><tr><td valign=\"top\" style=\"padding:16px 14px 0 0;\"><div style=\"width:48px;height:48px;border-radius:10px;background:#0F1B2D;color:#FFFFFF;font-family:Arial,Helvetica,sans-serif;font-weight:bold;font-size:18px;line-height:48px;text-align:center;\">HA</div></td><td valign=\"top\" style=\"padding-top:16px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:1.55;color:#1E2329;\"><div style=\"font-size:15px;font-weight:bold;\">Henry Arce</div><div style=\"color:#1F4FD8;font-weight:bold;letter-spacing:.04em;font-size:11px;text-transform:uppercase;\">Arce Data Lab · Datos, automatización y web</div><div style=\"color:#4B5563;\">Avenida de Catral, 12, 03349 San Isidro (Alicante), España</div><div style=\"padding-top:4px;\"><a href=\"https://arcedatalab.com/\" style=\"color:#1E2329;text-decoration:none;\">arcedatalab.com</a> · <a href=\"mailto:henry@arcedatalab.com\" style=\"color:#1E2329;text-decoration:none;\">henry@arcedatalab.com</a></div></td></tr></table></td></tr></table></td></tr></table></body></html>",
+     "adjuntos": "",
+     "creado": "<ahora>"
+    },
+    {
+     "id": 10,
+     "app": "sindri",
+     "para": "ana@example.test",
+     "asunto": "x",
+     "estado": "fallido",
+     "motivo": "Falta RESEND_API_KEY: no se envía nada.",
+     "resend_id": "",
+     "html": "<!DOCTYPE html><html lang=\"es\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>x</title></head><body style=\"margin:0;padding:0;background:#F4F5F7;font-family:Arial,Helvetica,sans-serif;color:#1E2329;\"><table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" style=\"background:#F4F5F7;\"><tr><td align=\"center\" style=\"padding:24px 12px;\"><table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" style=\"max-width:600px;background:#FFFFFF;border-radius:10px;border:1px solid #E3E6EA;\"><tr><td style=\"padding:28px 32px 8px 32px;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.6;color:#1E2329;\"><p style=\"margin:0 0 14px;font-size:15px;line-height:1.55;\">y</p></td></tr><tr><td style=\"padding:12px 32px 28px 32px;\"><table role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\" style=\"border-top:1px solid #E3E6EA;\"><tr><td valign=\"top\" style=\"padding:16px 14px 0 0;\"><img src=\"https://example.test/l.png\" width=\"48\" height=\"48\" alt=\"\" style=\"display:block;border:0;border-radius:10px;\"></td><td valign=\"top\" style=\"padding-top:16px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:1.55;color:#1E2329;\"><div style=\"font-size:15px;font-weight:bold;\">Taller Demo</div><div style=\"color:#1F4FD8;font-weight:bold;letter-spacing:.04em;font-size:11px;text-transform:uppercase;\">Lema &amp; demo</div><div style=\"color:#4B5563;\">Avenida de Catral, 12, 03349 San Isidro (Alicante), España</div><div style=\"padding-top:4px;\"><a href=\"https://taller.example.test/\" style=\"color:#1E2329;text-decoration:none;\">taller.example.test</a> · <a href=\"mailto:henry@arcedatalab.com\" style=\"color:#1E2329;text-decoration:none;\">henry@arcedatalab.com</a></div></td></tr></table></td></tr></table><div style=\"font-family:Arial,Helvetica,sans-serif;font-size:11px;color:#9AA1AB;padding:14px 12px 0 12px;max-width:600px;\">Pie de la marca</div></td></tr></table></body></html>",
+     "adjuntos": "",
+     "creado": "<ahora>"
+    },
+    {
+     "id": 11,
+     "app": "sindri",
+     "para": "ana@example.test",
+     "asunto": "x",
+     "estado": "enviado",
+     "motivo": "",
+     "resend_id": "re_1",
+     "html": "<!DOCTYPE html><html lang=\"es\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>x</title></head><body style=\"margin:0;padding:0;background:#F4F5F7;font-family:Arial,Helvetica,sans-serif;color:#1E2329;\"><table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" style=\"background:#F4F5F7;\"><tr><td align=\"center\" style=\"padding:24px 12px;\"><table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" style=\"max-width:600px;background:#FFFFFF;border-radius:10px;border:1px solid #E3E6EA;\"><tr><td style=\"padding:28px 32px 8px 32px;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.6;color:#1E2329;\"><p style=\"margin:0 0 14px;font-size:15px;line-height:1.55;\">y</p></td></tr><tr><td style=\"padding:12px 32px 28px 32px;\"><table role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\" style=\"border-top:1px solid #E3E6EA;\"><tr><td valign=\"top\" style=\"padding:16px 14px 0 0;\"><div style=\"width:48px;height:48px;border-radius:10px;background:#0F1B2D;color:#FFFFFF;font-family:Arial,Helvetica,sans-serif;font-weight:bold;font-size:18px;line-height:48px;text-align:center;\">HA</div></td><td valign=\"top\" style=\"padding-top:16px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:1.55;color:#1E2329;\"><div style=\"font-size:15px;font-weight:bold;\">Henry Arce</div><div style=\"color:#1F4FD8;font-weight:bold;letter-spacing:.04em;font-size:11px;text-transform:uppercase;\">Arce Data Lab · Datos, automatización y web</div><div style=\"color:#4B5563;\">Avenida de Catral, 12, 03349 San Isidro (Alicante), España</div><div style=\"padding-top:4px;\"><a href=\"https://arcedatalab.com/\" style=\"color:#1E2329;text-decoration:none;\">arcedatalab.com</a> · <a href=\"mailto:henry@arcedatalab.com\" style=\"color:#1E2329;text-decoration:none;\">henry@arcedatalab.com</a></div></td></tr></table></td></tr></table></td></tr></table></body></html>",
+     "adjuntos": "",
+     "creado": "<ahora>"
+    }
+   ],
+   "sesion": [
+    {
+     "usuario": "it",
+     "caduca": "<ahora>",
+     "token_hash": 64
+    }
+   ]
+  }
+ },
+ {
+  "resend": [
+   {
+    "metodo": "POST",
+    "ruta": "/emails",
+    "llave": "Bearer re_prueba",
+    "datos": {
+     "from": "Casa Demo <avisos@example.test>",
+     "to": [
+      "ana@example.test"
+     ],
+     "subject": "x",
+     "html": "<!DOCTYPE html><html lang=\"es\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>x</title></head><body style=\"margin:0;padding:0;background:#F4F5F7;font-family:Arial,Helvetica,sans-serif;color:#1E2329;\"><table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" style=\"background:#F4F5F7;\"><tr><td align=\"center\" style=\"padding:24px 12px;\"><table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" style=\"max-width:600px;background:#FFFFFF;border-radius:10px;border:1px solid #E3E6EA;\"><tr><td style=\"padding:28px 32px 8px 32px;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.6;color:#1E2329;\"><p style=\"margin:0 0 14px;font-size:15px;line-height:1.55;\">y</p></td></tr><tr><td style=\"padding:12px 32px 28px 32px;\"><table role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\" style=\"border-top:1px solid #E3E6EA;\"><tr><td valign=\"top\" style=\"padding:16px 14px 0 0;\"><div style=\"width:48px;height:48px;border-radius:10px;background:#0F1B2D;color:#FFFFFF;font-family:Arial,Helvetica,sans-serif;font-weight:bold;font-size:18px;line-height:48px;text-align:center;\">HA</div></td><td valign=\"top\" style=\"padding-top:16px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:1.55;color:#1E2329;\"><div style=\"font-size:15px;font-weight:bold;\">Henry Arce</div><div style=\"color:#1F4FD8;font-weight:bold;letter-spacing:.04em;font-size:11px;text-transform:uppercase;\">Arce Data Lab · Datos, automatización y web</div><div style=\"color:#4B5563;\">Avenida de Catral, 12, 03349 San Isidro (Alicante), España</div><div style=\"padding-top:4px;\"><a href=\"https://arcedatalab.com/\" style=\"color:#1E2329;text-decoration:none;\">arcedatalab.com</a> · <a href=\"mailto:henry@arcedatalab.com\" style=\"color:#1E2329;text-decoration:none;\">henry@arcedatalab.com</a></div></td></tr></table></td></tr></table></td></tr></table></body></html>",
+     "text": "y\n\n--\nHenry Arce\nArce Data Lab · Datos, automatización y web\nAvenida de Catral, 12, 03349 San Isidro (Alicante), España\narcedatalab.com · henry@arcedatalab.com"
+    }
+   }
+  ]
+ },
+ {
+  "quien": "sin Keycloak",
+  "pide": "GET /login",
+  "estado": 503,
+  "tipo": "text/html; charset=utf-8",
+  "destino": "",
+  "cookies": [],
+  "datos": "<!DOCTYPE html><html lang=\"es\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>Sin entrada</title><link rel=\"stylesheet\" href=\"css/mail.css\"></head><body><main class=\"aviso\"><h1>Sin entrada</h1><p>Keycloak no está configurado (AUTH_MODO=sso).</p></main></body></html>"
+ },
+ {
+  "quien": "sin Keycloak",
+  "pide": "GET /api/admin/yo",
+  "estado": 401,
+  "tipo": "application/json; charset=utf-8",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "error": "Vuelve a entrar."
+  }
+ }
+]

@@ -1,4 +1,9 @@
 node_modules/
-datos/
+/datos/
 .env
 app.env
+
+# Lo genera la construcción de la interfaz
+web/
+*.tsbuildinfo
+coverage/

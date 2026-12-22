@@ -37,6 +37,8 @@ curl -X POST "$MAIL_URL/api/enviar" \
   }'
 ```
 
+La misma API está en `/api/v1/enviar` y `/api/v1/vista`, descrita en `/api/v1/openapi.json`.
+
 Responde `{ "id": 12, "enviado": true, "adjuntos": 0 }`. Errores: `400` (datos mal, con el motivo), `401`
 (llave), `429` (más de 30 por minuto), `502` (Resend no lo ha aceptado; queda anotado).
 
@@ -96,13 +98,25 @@ Entra en la pantalla quien está en IT o en `<ENTORNO>/Mail/Admin`.
 
 ## Desplegar
 
-En Ajustes del servidor: **Añadir una aplicación** `larceing/mail`, **Poner** en DEV la versión
-(`sha-xxxxxxx`, la del último push a `main`), probar en `dev.<dominio>/mail/`, **Pasar a PRO**.
+Cada push a `main` construye la imagen. En Ajustes del servidor: **Poner** en DEV la versión
+(`sha-xxxxxxx`), probar en `dev.<dominio>/mail/` y **Pasar a PRO**.
 
 ## En local
 
 ```
-npm install
-npm test
-MAIL_DATOS=./datos node server.js     # http://localhost:3000, sin Keycloak (solo fuera de producción)
+npm ci && (cd interfaz && npm ci && npm run build)
+MAIL_DATOS=./datos npm start     # http://localhost:3000, sin Keycloak (solo fuera de producción)
+npm run lint && npm run cobertura
 ```
+
+## Cómo está hecho
+
+| Carpeta | Qué hay |
+|---|---|
+| `src/modulos/envios` | Componer, enviar por Resend y anotar |
+| `src/modulos/plantilla` | Los bloques y el HTML de la marca |
+| `src/modulos/llaves`, `recursos`, `cuenta` | Llaves de las apps, imágenes y entrada con Keycloak |
+| `src/datos` | SQLite y migraciones numeradas |
+| `src/plataforma` | Lo común: errores, seguridad, registro, salud, OpenAPI |
+| `interfaz` | Las pantallas (React y MUI) |
+| `tests/contrato` | Que responda, envíe y guarde igual que antes del framework |

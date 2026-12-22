@@ -9,5 +9,46 @@
     "tipo": "servidor",
     "imagen": "ghcr.io/larceing/mail",
     "memoria_mb": 128
+  },
+  "icono": "img/hermes.svg",
+  "estandar": "bloqueo",
+  "ficha": {
+    "dueno": "Soporte",
+    "descripcion": "El correo de todas las aplicaciones, con la marca, y el registro de lo enviado.",
+    "criticidad": "alta",
+    "datos": [
+      "personales"
+    ]
+  },
+  "conexiones": {
+    "base_de_datos": "sqlite",
+    "consume": [
+      {
+        "servicio": "resend",
+        "para": "Enviar los correos",
+        "variables": [
+          "RESEND_API_KEY",
+          "MAIL_REMITENTE"
+        ]
+      },
+      {
+        "servicio": "identidad",
+        "para": "Entrada única",
+        "variables": [
+          "KEYCLOAK_ISSUER",
+          "KEYCLOAK_CLIENT_ID",
+          "KEYCLOAK_CLIENT_SECRET"
+        ]
+      }
+    ],
+    "ofrece": [
+      {
+        "api": "/api/v1/",
+        "contrato": "/api/v1/openapi.json",
+        "entidades": [
+          "correo"
+        ]
+      }
+    ]
   }
 }
