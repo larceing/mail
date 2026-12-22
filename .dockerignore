@@ -1,4 +1,11 @@
 node_modules
+**/node_modules
+web
+coverage
 datos
 tests
+**/*.test.js
 .git
+.github
+.env
+app.env
