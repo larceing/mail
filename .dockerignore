@@ -2,7 +2,7 @@ node_modules
 **/node_modules
 web
 coverage
-datos
+/datos
 tests
 **/*.test.js
 .git

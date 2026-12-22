@@ -1,5 +1,5 @@
 node_modules/
-datos/
+/datos/
 .env
 app.env
 
