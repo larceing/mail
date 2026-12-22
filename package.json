@@ -1,17 +1,29 @@
 {
-  "name": "mail",
-  "version": "0.1.0",
+  "name": "hermes",
+  "version": "1.0.0",
   "private": true,
-  "description": "Envío de correo con la marca para las apps del servidor DEV/PRO: bloques, Resend, registro y llaves por app.",
+  "description": "Hermes: el correo de todas las apps, con la marca.",
   "main": "server.js",
   "scripts": {
     "start": "node --disable-warning=ExperimentalWarning server.js",
-    "test": "node --disable-warning=ExperimentalWarning tests/plantilla.js && node --disable-warning=ExperimentalWarning tests/api.js && node --disable-warning=ExperimentalWarning tests/acceso.js"
+    "dev": "node --disable-warning=ExperimentalWarning --watch server.js",
+    "lint": "eslint . && tsc -p .",
+    "test": "node --disable-warning=ExperimentalWarning --test \"src/**/*.test.js\" \"tests/**/*.test.js\"",
+    "cobertura": "c8 --all --src src --include \"src/**/*.js\" --exclude \"**/*.test.js\" --check-coverage --lines 70 --functions 70 npm test"
   },
   "engines": {
     "node": ">=22.13"
   },
   "dependencies": {
     "express": "^4.21.2"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.5",
+    "@types/express": "^4.17.25",
+    "@types/node": "^22.20.8",
+    "c8": "^12.0.0",
+    "eslint": "^9.39.5",
+    "globals": "^17.15.1",
+    "typescript": "~5.8.3"
   }
 }

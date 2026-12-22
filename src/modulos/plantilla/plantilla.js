@@ -12,6 +12,8 @@
 //   { tipo: 'nota', texto }             letra pequeña
 //   { tipo: 'separador' }
 
+const { ErrorUsuario } = require('../../plataforma/errores');
+
 // Formato de la casa (plantilla-correo-v2, 10/11/2026): tarjeta blanca sobre gris,
 // botón azul, firma con el monograma «HA» y la línea de baja fuera de la tarjeta.
 const C = {
@@ -42,9 +44,7 @@ function esc(v) {
     .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 }
 
-function error(mensaje) {
-  return Object.assign(new Error(mensaje), { status: 400 });
-}
+const error = mensaje => new ErrorUsuario(mensaje, 400, 'correo_no_valido');
 
 // Solo direcciones web completas: nada de javascript:, data: ni rutas sueltas.
 function url(valor, campo) {

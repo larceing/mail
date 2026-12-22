@@ -3,7 +3,8 @@
 
 const fs = require('fs');
 const path = require('path');
-const { DATOS } = require('./bd');
+const { DATOS } = require('../../datos/bd');
+const { ErrorUsuario } = require('../../plataforma/errores');
 
 const DIR = path.join(DATOS, 'recursos');
 fs.mkdirSync(DIR, { recursive: true });
@@ -11,10 +12,6 @@ fs.mkdirSync(DIR, { recursive: true });
 const TIPOS = { png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', gif: 'image/gif', webp: 'image/webp' };
 const MAX_BYTES = 8 * 1024 * 1024;
 const NOMBRE = /^[a-z0-9][a-z0-9._-]{0,79}\.(png|jpe?g|gif|webp)$/;
-
-function error(mensaje) {
-  return Object.assign(new Error(mensaje), { status: 400 });
-}
 
 // "Demo Facturación.GIF" -> "demo-facturacion.gif"
 function limpiar(nombre) {
@@ -34,11 +31,11 @@ function esImagen(buf, ext) {
 
 function guardar(nombre, base64) {
   const n = limpiar(nombre);
-  if (!NOMBRE.test(n)) throw error('Nombre: PNG, JPG, GIF o WEBP, con letras, números o guiones.');
+  if (!NOMBRE.test(n)) throw new ErrorUsuario('Nombre: PNG, JPG, GIF o WEBP, con letras, números o guiones.', 400, 'imagen_nombre');
   const buf = Buffer.from(String(base64 || ''), 'base64');
-  if (!buf.length) throw error('El fichero está vacío.');
-  if (buf.length > MAX_BYTES) throw error('Como mucho 8 MB (para un GIF en el móvil, mejor 3-4 MB).');
-  if (!esImagen(buf, n.split('.').pop())) throw error('El fichero no es la imagen que dice su nombre.');
+  if (!buf.length) throw new ErrorUsuario('El fichero está vacío.', 400, 'imagen_vacia');
+  if (buf.length > MAX_BYTES) throw new ErrorUsuario('Como mucho 8 MB (para un GIF en el móvil, mejor 3-4 MB).', 400, 'imagen_grande');
+  if (!esImagen(buf, n.split('.').pop())) throw new ErrorUsuario('El fichero no es la imagen que dice su nombre.', 400, 'imagen_falsa');
   fs.writeFileSync(path.join(DIR, n), buf);
   return n;
 }
@@ -51,7 +48,7 @@ function lista() {
 }
 
 function borrar(nombre) {
-  if (!NOMBRE.test(String(nombre))) throw error('Nombre no válido.');
+  if (!NOMBRE.test(String(nombre))) throw new ErrorUsuario('Nombre no válido.', 400, 'imagen_nombre');
   fs.rmSync(path.join(DIR, nombre), { force: true });
 }
 

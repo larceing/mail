@@ -1,7 +1,6 @@
 // La plantilla escapa lo que llega, rechaza direcciones peligrosas y da texto plano.
 const assert = require('assert');
-process.env.APP_URL_PUBLICA = 'https://pro.ejemplo.com/mail';
-const { componer } = require('../src/plantilla');
+const { componer } = require('./plantilla');
 
 const c = componer({
   asunto: 'Novedades\r\nBcc: x@y.com',
@@ -48,4 +47,4 @@ assert.ok(tb.html.includes('1.200,00 €') && tb.html.includes('Facturas &lt;x&g
 assert.ok(tb.texto.includes('COBROS\nPendiente: 1.200,00 €'));
 mal({ asunto: 'x', bloques: [{ tipo: 'tabla', filas: [['solo uno']] }] }, 'tabla');
 
-console.log('plantilla: bien');
+
